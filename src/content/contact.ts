@@ -12,8 +12,8 @@ export const contact = {
   email: 'linamanigo@gmail.com',
   instagram: '@lix_marie',
   instagramUrl: 'https://www.instagram.com/lix_marie/',
-  tiktok: '@lix_marie',
-  tiktokUrl: 'https://www.tiktok.com/@lix_marie',
+  tiktok: '@crespaconpatas',
+  tiktokUrl: 'https://www.tiktok.com/@crespaconpatas',
   base: 'Bogotá, Colombia',
   baseCoordinates: '4°36′N 74°04′O',
 };
