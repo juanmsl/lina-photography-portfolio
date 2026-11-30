@@ -10,10 +10,10 @@ export const contact = {
   /** Digits only, with country code, for wa.me. */
   whatsappNumber: '573195955082',
   email: 'linamanigo@gmail.com',
-  instagram: '@lix_marie',
+  instagram: '@crespaconpatas',
   instagramUrl: 'https://www.instagram.com/lix_marie/',
-  tiktok: '@lix_marie',
-  tiktokUrl: 'https://www.tiktok.com/@lix_marie',
+  tiktok: '@crespaconpatas',
+  tiktokUrl: 'https://www.tiktok.com/@crespaconpatas',
   base: 'Bogotá, Colombia',
   baseCoordinates: '4°36′N 74°04′O',
 };
