@@ -10,7 +10,7 @@ export const contact = {
   /** Digits only, with country code, for wa.me. */
   whatsappNumber: '573195955082',
   email: 'linamanigo@gmail.com',
-  instagram: '@crespaconpatas',
+  instagram: '@lix_marie',
   instagramUrl: 'https://www.instagram.com/lix_marie/',
   tiktok: '@crespaconpatas',
   tiktokUrl: 'https://www.tiktok.com/@crespaconpatas',
