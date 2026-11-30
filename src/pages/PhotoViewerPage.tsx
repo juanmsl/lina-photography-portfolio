@@ -10,6 +10,7 @@ import { PlateFrame } from '../components/PlateFrame';
 import { photos, formatCamera, formatCoordinates } from '../content/photos';
 import { findProject, projectPhotos } from '../content/projects';
 import { loadPhoto, photoSrc, preloadPhoto } from '../photoLoader';
+import { useSwipe } from '../useSwipe';
 
 import { NotFoundPage } from './NotFoundPage';
 
@@ -59,6 +60,11 @@ export const PhotoViewerPage = () => {
     navigate(`/proyectos/${p.slug}/foto/${next}`, { replace: true, viewTransition: true });
   };
   const close = () => p && navigate(`/proyectos/${p.slug}`, { viewTransition: true });
+  const swipe = useSwipe({
+    onPrevious: () => goTo(current - 1),
+    onNext: () => goTo(current + 1),
+    disabled: list.length < 2,
+  });
 
   const currentId = list.at(current - 1);
   const cameraShown = useCameraDataShown();
@@ -143,7 +149,12 @@ export const PhotoViewerPage = () => {
         </div>
       </div>
 
-      <div className='mt-6 flex flex-1 items-center gap-6 md:mt-6 md:gap-6'>
+      <div
+        {...swipe.handlers}
+        className={`mt-6 flex flex-1 touch-pan-y items-center gap-6 select-none md:mt-6 md:gap-6 ${
+          swipe.dragging ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+      >
         <CircleButton label='Foto anterior' onClick={() => goTo(current - 1)} className='hidden md:inline-flex'>
           <LuChevronLeft size={22} aria-hidden />
         </CircleButton>
@@ -155,7 +166,7 @@ export const PhotoViewerPage = () => {
          */}
         <div
           className='mx-auto flex min-w-0 flex-1 justify-center [--max-h:max(16rem,calc(100dvh-18rem))] [--pad:0.75rem] md:[--max-h:max(20rem,calc(100dvh-19rem))] md:[--pad:1.75rem]'
-          style={{ '--photo-ratio': info.dimensions[0] / info.dimensions[1] } as React.CSSProperties}
+          style={{ ...swipe.style, '--photo-ratio': info.dimensions[0] / info.dimensions[1] } as React.CSSProperties}
         >
           <PlateFrame
             coordinates={info.coordinates}
