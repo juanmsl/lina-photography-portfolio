@@ -92,6 +92,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     title: 'La orilla del cielo',
     region: 'Puerto Nariño, Amazonas',
     coordinates: [-3, 47, 70, 22],
+    camera: { iso: 100, exposure: '1/1250', aperture: 4, focalLength: 50 },
     altitude: '80m',
     provisional: false,
   },
@@ -103,6 +104,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     title: 'Dos almas y un horizonte',
     region: 'Triple Frontera, Amazonas',
     coordinates: [-4, 14, 69, 58],
+    camera: { iso: 400, exposure: '1/1600', aperture: 5, focalLength: 50 },
     altitude: '80m',
     provisional: false,
   },
@@ -114,6 +116,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     title: 'Ultimo abrazo del sol',
     region: 'Triple Frontera, Amazonas',
     coordinates: [-4, 14, 69, 58],
+    camera: { iso: 320, exposure: '1/8000', aperture: 5.6, focalLength: 135 },
     altitude: '80m',
     provisional: false,
   },
@@ -122,9 +125,10 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description:
       'Cielo dorado con nubes oscuras sobre la línea de árboles y el río al atardecer, donde la luz encuentra refugio en el horizonte',
-    title: 'Despues del último rayo',
+    title: 'Después del último rayo',
     region: 'Triple Frontera, Amazonas',
     coordinates: [-4, 14, 69, 58],
+    camera: { iso: 250, exposure: '1/800', aperture: 5.6, focalLength: 135 },
     altitude: '80m',
     provisional: false,
   },
@@ -136,6 +140,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     title: 'El susurro de la noche',
     region: 'Amazonas, Colombia',
     coordinates: [-4, 8, 70, 1],
+    camera: { iso: 3200, exposure: '1/50', aperture: 5.6, focalLength: 135 },
     altitude: '80m',
     provisional: false,
   },
@@ -146,6 +151,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     title: 'Detrás de la barra',
     region: 'Bogotá, Colombia',
     coordinates: [4, 36, 74, 4],
+    camera: { iso: 400, exposure: '1', aperture: 22, focalLength: 18 },
     altitude: '2600m',
     provisional: false,
   },
@@ -156,6 +162,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     title: 'Junto a la ventana',
     region: 'Bogotá, Colombia',
     coordinates: [4, 36, 74, 4],
+    camera: { iso: 400, exposure: '1', aperture: 16, focalLength: 18 },
     altitude: '2600m',
     provisional: false,
   },
@@ -179,6 +186,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     region: 'Bogotá, Colombia',
     coordinates: [4, 36, 74, 4],
     altitude: '2600m',
+    camera: { iso: 400, exposure: '1/8', aperture: 18, focalLength: 18 },
     provisional: false,
   },
   restaurantHall: {
@@ -189,16 +197,18 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     region: 'Bogotá, Colombia',
     coordinates: [4, 36, 74, 4],
     altitude: '2600m',
+    camera: { iso: 400, exposure: '1/15', aperture: 11, focalLength: 18 },
     provisional: false,
   },
   caneCorridor: {
     file: 'cane-corridor.jpg',
     dimensions: [2000, 3000],
     description: 'Pasillo con muros de guadua y puertas de madera que se repiten hasta una salida llena de luz',
-    title: 'Geometria del silencio',
+    title: 'Geometría del silencio',
     region: 'Amazonas, Colombia',
     coordinates: [-4, 8, 70, 1],
     altitude: '80m',
+    camera: { iso: 3200, exposure: '1/200', aperture: 4, focalLength: 27 },
     provisional: false,
   },
   coupleHands: {
@@ -206,6 +216,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Manos de una pareja entrelazadas sobre fondo oscuro; ella lleva un anillo de compromiso',
     title: 'La forma de una promesa',
+    camera: { iso: 400, exposure: '1/125', aperture: 5.6, focalLength: 135 },
     provisional: false,
   },
   coupleGuitar: {
@@ -213,6 +224,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Manos de una pareja con sus anillos de compromiso sobre el mástil de una guitarra',
     title: 'Balada de una promesa',
+    camera: { iso: 400, exposure: '1/125', aperture: 5.6, focalLength: 135 },
     provisional: false,
   },
   coupleHug: {
@@ -220,6 +232,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [3000, 2000],
     description: 'Pareja abrazándose y sonriendo en un balcón de madera decorado con velas y enredaderas',
     title: 'Sin cortes ni ensayos',
+    camera: { iso: 400, exposure: '1/125', aperture: 4, focalLength: 24 },
     provisional: false,
   },
   coupleEmbrace: {
@@ -227,6 +240,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Pareja abrazada con los ojos cerrados; ella apoya la mano en el pecho de él',
     title: 'A un latido de distancia',
+    camera: { iso: 400, exposure: '1/125', aperture: 4.5, focalLength: 42 },
     provisional: false,
   },
   leafPortrait: {
@@ -235,6 +249,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     description:
       'Mujer de labios rojos con el brazo tatuado sosteniendo una hoja verde sobre su cabeza, en fondo negro',
     title: 'La piel también florece',
+    camera: { iso: 100, exposure: '1/125', aperture: 8, focalLength: 49 },
     provisional: false,
   },
   monochromePortrait: {
@@ -243,6 +258,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     description:
       'Retrato en blanco y negro de un hombre sin camisa, con los ojos cerrados y los brazos cruzados alrededor de la cabeza y sobre el pecho',
     title: 'El peso de lo invisible',
+    camera: { iso: 100, exposure: '1/125', aperture: 8, focalLength: 28 },
     provisional: false,
   },
   handPortrait: {
@@ -250,6 +266,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Hombre con barba que se cubre parte del rostro con la mano y mira entre los dedos en fondo blanco',
     title: 'Donde los ojos no ceden',
+    camera: { iso: 100, exposure: '1/125', aperture: 11, focalLength: 85 },
     provisional: false,
   },
   whiteShirt: {
@@ -257,6 +274,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Mujer de cabello largo con camisa blanca, la mano en el mentón y la mirada hacia arriba',
     title: 'En algun lugar de la mente',
+    camera: { iso: 100, exposure: '1/125', aperture: 18, focalLength: 56 },
     provisional: false,
   },
   beer: {
@@ -264,6 +282,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [1638, 2048],
     description: 'Botella, vaso y lata de cerveza rubia suspendidos sobre un fondo amarillo y blanco',
     title: 'Dulce desobediencia',
+    camera: { iso: 100, exposure: '1/125', aperture: 25, focalLength: 49 },
     provisional: false,
   },
   perfume: {
@@ -271,6 +290,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [1638, 2048],
     description: 'Frasco de perfume azul sobre un fondo turquesa cubierto de gotas de agua',
     title: 'Una dosis de eternidad',
+    camera: { iso: 100, exposure: '1/125', aperture: 11, focalLength: 43 },
     provisional: false,
   },
   iceCream: {
@@ -278,6 +298,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Bola de helado en un vaso de cristal tallado, con flores rosadas sobre una base de mármol',
     title: 'Donde florece el sabor',
+    camera: { iso: 100, exposure: '1/125', aperture: 16, focalLength: 35 },
     provisional: false,
   },
   necklace: {
@@ -285,6 +306,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Collar dorado con un dije azul sobre una superficie clara, con margaritas y luz de ventana',
     title: 'Jardín de bolsillo',
+    camera: { iso: 100, exposure: '1/125', aperture: 22, focalLength: 50 },
     provisional: false,
   },
   glassRoses: {
@@ -292,6 +314,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2048, 1638],
     description: 'Vasos de vidrio con agua y rosas rosadas sumergidas, sobre un fondo blanco',
     title: 'Botánica experimental',
+    camera: { iso: 100, exposure: '1/125', aperture: 22, focalLength: 55 },
     provisional: false,
   },
   yellowFlower: {
@@ -299,6 +322,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Flor amarilla en espiga sobre un fondo verde oscuro',
     title: 'Naturaleza en claroscuro',
+    camera: { iso: 3200, exposure: '1/320', aperture: 5.6, focalLength: 250 },
     provisional: false,
   },
   rainFlower: {
@@ -306,6 +330,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [3000, 2000],
     description: 'Flor morada que cuelga con gotas de lluvia en los pétalos',
     title: 'La fragilidad como manifiesto',
+    camera: { iso: 400, exposure: '1/160', aperture: 5.6, focalLength: 135 },
     provisional: false,
   },
   dryLeaf: {
@@ -313,6 +338,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [2000, 3000],
     description: 'Hoja seca que cuelga de una rama delgada',
     title: 'La última forma de existir',
+    camera: { iso: 1600, exposure: '1/250', aperture: 5.6, focalLength: 108 },
     provisional: false,
   },
   leafDrops: {
@@ -320,6 +346,7 @@ export const photos: Record<PhotoId, PhotoInfo> = {
     dimensions: [1080, 1620],
     description: 'Hoja café cubierta de gotas de agua, vista muy de cerca',
     title: 'Pequeñas formas del infinito',
+    camera: { iso: 200, exposure: '1/2000', aperture: 4.5, focalLength: 29 },
     provisional: false,
   },
 };
