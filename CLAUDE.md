@@ -1,0 +1,90 @@
+# Lina Nieto · Portfolio
+
+Personal portfolio and services site for photographer Lina María Nieto Gómez (Bogotá): https://linanieto.com, hosted
+on Vercel. Juan designs and develops it. A sibling site, Áureo (the studio), lives in its own repo with its own brand.
+
+- Repo: github.com/juanmsl/lina-photography-portfolio
+- Figma: file `w3WthJXOQOkFUEW9wKw6Gy`, page "D · Cuarto oscuro" (the design the site implements)
+
+## Read first
+
+- `README.md`: commands, deployment, Resend, Cloudinary, SEO, PWA, theme, cyanotype mode, structure, pending items.
+- `docs/PRODUCT.md`: audience, positioning, constraints, product principles.
+- `docs/DESIGN.md`: design system (colors, type, components, do's and don'ts).
+- `docs/SEO.md`: indexing and link previews.
+- `.claude/skills/polpo`: how to use the Polpo UI library. Use it for any React UI work, not shadcn or MUI.
+
+## Stack
+
+React 19, TypeScript, Vite 8, Polpo UI, Tailwind v4, react-router (view transitions). Node 24 and pnpm 11.10.0 are
+enforced by `engines`. Lint is ESLint with `polpo-eslint-config`.
+
+## Language
+
+- Code, file names, comments, docs and commits: English.
+- Anything the visitor sees or hears (copy, routes, `alt`, `aria-*`, error messages): Spanish (Colombia).
+
+## Workflow
+
+- Every change goes on a new branch from an up-to-date `main`. Check `git branch --show-current` and
+  `git status` before every commit, and never overwrite uncommitted changes.
+- Commit as Juan: `git -c user.name="Juan" -c user.email="juanmsl.pk@gmail.com" commit`. Short imperative subject in
+  English, body when the why is not obvious.
+- Juan pushes and opens the PR himself (the remote is SSH). End each piece of work by giving him the commands:
+  `git push -u origin <branch>` and `gh pr create --base main --head <branch> --fill`.
+- Before handing work over, run `pnpm lint`, `pnpm exec tsc -b` and `pnpm build`, and look at the result in a browser
+  (screenshots) when the change is visual.
+- Never print or commit secrets. `CLOUDINARY_URL` and `RESEND_API_KEY` live in `.env.local` and Vercel only.
+
+## Decisions (final unless Juan says otherwise)
+
+Design
+- Direction D · Cuarto oscuro (A, B, C were discarded). Dark theme by default, light theme "Cuarto claro" with the
+  bulb switch. Colors Lina asked for: blue, sober greens, occasional gold.
+- The photograph leads and the interface recedes. No invented proof: no fake clients, testimonials or prices. Photos
+  or facts that are not real are labeled provisional.
+
+Routes and navigation
+- Routes: `/`, `/categorias`, `/categorias/:slug`, `/proyectos/:slug`, `/proyectos/:slug/foto/:n`, `/servicios`,
+  `/cotizar`, `/cotizar/enviada`.
+- Category page is a vertical reel (`ProjectReel`). The cover and title travel to the project page through view
+  transition names `project-cover` and `project-title`. Those names must exist on one page at a time, so the reel
+  drops them with `flushSync(() => setSwitching(true))` before navigating between categories.
+- Project hero shade lives inside the transitioning link, so it moves with the cover.
+
+Project gallery (`StaggeredGallery`)
+- At most 2 photos per row (7/5 columns), a lone photo is centered; 3 per row from 1800 px; full width below 400 px;
+  zigzag widths on mobile. Captions use the photo title, not its number.
+- Column gap is `min(5.9%, 5rem)`: a fixed gap overflows around 800 px.
+- Scroll parallax only from `md`, only with `prefers-reduced-motion: no-preference` (`.parallax` in `index.css`).
+
+Photo viewer (`PhotoViewerPage`)
+- Arrow keys, buttons and swipe/drag (`src/useSwipe.ts`, touch, pen and mouse) change photo; `I` toggles camera data.
+
+Contact
+- Quote form posts to `api/contact.ts` (Vercel Function, Resend). Requests go to linamanigo@gmail.com, sent from
+  contacto@linanieto.com. Honeypot field plus 3 s minimum fill time. WhatsApp button has a prefilled message.
+- Contact data lives in `src/content/contact.ts`. Instagram `@lix_marie`, TikTok `@crespaconpatas`.
+
+Photos (Cloudinary, see README)
+- Originals are `authenticated`; only named transformations are served. URLs are signed at build time.
+- Sizes: `page` (no watermark; hero portrait of Lina only), `thumb` (watermark, default of `Photo`), `view`
+  (watermark, enlarged view). Lina's watermark is the white LN monogram at 40 %.
+- New photos: put them in `public/photos/` (flat, kebab-case), register them in `src/content/photos.ts`, place them in
+  a project in `src/content/projects.ts`, then run `pnpm cloudinary:setup`.
+
+## Gotchas
+
+- Tailwind v4: class names must be literal (no string-built classes). `scale-*` and `translate-*` use the CSS
+  `scale` and `translate` properties, so keyframes that animate `translate` override `-translate-*` classes.
+- Promote photo and shade to a single always-composited layer; promoting only the image on hover leaves a 1px strip.
+- A fixed inline `gridRow` creates an implicit column when the grid stacks; use a CSS variable with an `md:` utility.
+- `vite build` needs `CLOUDINARY_URL`; without it photos render as placeholders.
+- SEO: `src/seo.ts` is the single source; `build/seo-plugin.ts` writes one HTML per indexable route, `404.html` and
+  `sitemap.xml`. The service worker must keep excluding `.xml`, `.txt` and `/api/`.
+
+## Keeping this file current
+
+When a decision is made or changed in a session (design, behavior, content rules, tooling), update the matching
+section above in the same branch and say so in the PR. Put long explanations in `docs/` or the README and link them
+here; keep this file short enough to read in one minute. Remove a line when the decision is reversed.
