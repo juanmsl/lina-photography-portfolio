@@ -1,2 +1,0 @@
-# The Studio is its own pnpm project, apart from the site: its dependencies never reach the site's install or build.
-engineStrict: true

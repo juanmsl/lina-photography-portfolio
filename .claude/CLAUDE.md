@@ -69,7 +69,7 @@ Contact
 Content (Sanity, see README → Content in Sanity)
 - Categories, projects and photo details live in Sanity. `pnpm content` downloads them into
   `src/content/generated/content.json` (gitignored), which `photos.ts` and `projects.ts` read; dev, build and Vercel
-  run it first. Edit content in Sanity (Studio in `studio/`, or the desktop app), never in the code.
+  run it first. Edit content in Sanity (from the desktop app), never in the code. There is no Sanity Studio.
 - `PhotoId` is a string (the photo's `key`); the pull step validates every reference instead of the type checker.
 - Watermark is decided per photo (`watermark`); without it the photo only exists as `lina_page`.
 

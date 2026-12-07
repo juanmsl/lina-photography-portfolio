@@ -1,7 +1,7 @@
 {
   "extends": "polpo-typescript-config/vite",
   "include": ["vite.config.ts", "**/vite-env.d.ts", "**/*.ts", "**/*.tsx", "src/content/generated/*.json"],
-  "exclude": ["node_modules", "studio"],
+  "exclude": ["node_modules"],
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "dist",

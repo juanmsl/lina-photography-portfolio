@@ -76,8 +76,8 @@ One-time setup in Vercel: **Project → Analytics → Enable** and **Project →
 ## Content in Sanity
 
 The categories, projects and photo details (title, description, place, coordinates, camera data, watermark) live
-in [Sanity](https://www.sanity.io), not in the code. They can be edited in the Sanity Studio (`studio/`) and, later,
-from the desktop app. The site never calls Sanity while it runs:
+in [Sanity](https://www.sanity.io), not in the code. They are edited from the desktop app (in design), which writes
+to the same dataset. The site never calls Sanity while it runs:
 
 - **`pnpm content`** (`scripts/sanity/pull.mjs`) downloads everything that is *published*, checks it (every project
   has a category and a cover, every photo it uses exists…) and writes `src/content/generated/content.json`
@@ -87,7 +87,8 @@ from the desktop app. The site never calls Sanity while it runs:
 - If the content has errors, the build stops with the list instead of publishing a broken page.
 - **Without `SANITY_PROJECT_ID`** it uses `scripts/sanity/seed-content.json`, the content as it was before the move,
   so the site still builds. Delete that fallback once Sanity is set up everywhere.
-- The query and the conversion between Sanity documents and the site's format are in `scripts/sanity/content.mjs`.
+- The query and the conversion between Sanity documents and the site's format are in `scripts/sanity/content.mjs`;
+  `toDocuments` there is also the reference for the document fields (there is no Studio schema).
   Document IDs are stable: `category-<id>`, `photo-<key>` and `project-<slug>`. A photo's `key` (`riverHouses`) is
   what projects and the code use; its `file` is the name in `public/photos` and Cloudinary.
 - **Watermark per photo:** `watermark` (on by default). A photo without it only exists as `lina_page` (Lina's
@@ -104,10 +105,6 @@ from the desktop app. The site never calls Sanity while it runs:
 4. Run `pnpm content`: it should say `Content from Sanity`.
 5. In Vercel: **Settings → Environment Variables → `SANITY_PROJECT_ID`** (and `SANITY_DATASET` if it is not
    `production`). The write token does not go to Vercel.
-6. Studio (optional, the web editor): copy `studio/.env.example` to `studio/.env` with the project ID, then
-   `cd studio && pnpm install && pnpm dev` (http://localhost:3333). `pnpm deploy` publishes it at
-   `lina-nieto.sanity.studio`; add that URL in **API → CORS origins** if Sanity asks. The Studio is its own pnpm
-   project, so its dependencies never reach the site's install or build.
 
 ## Photos on Cloudinary
 
@@ -209,7 +206,6 @@ src/
 .claude/skills/polpo   Polpo instructions for agents (npx polpo init-ai --claude)
 docs/                  DESIGN.md (design system), PRODUCT.md (product context) and SEO.md
 scripts/sanity/        pnpm content (download), pnpm sanity:seed (first import), query and checks
-studio/                Sanity Studio (its own pnpm project): schemas of categories, projects and photos
 ```
 
 Routes (kept in Spanish because visitors see them): `/`, `/categorias`, `/categorias/:slug`, `/proyectos/:slug`,
