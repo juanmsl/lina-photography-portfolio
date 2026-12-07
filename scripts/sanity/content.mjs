@@ -11,13 +11,16 @@
  * Site format:
  *   categories: [{ id, slug, label, title, voice, intro? }]           in display order
  *   photos:     { [key]: { file, dimensions: [w, h], title, description, region?,
- *                 latitude?, longitude?, altitude?, camera?, watermark, provisional } }
+ *                 latitude?, longitude?, altitude?, camera?, watermark, provisional, urls? } }
  *   projects:   [{ slug, category, title, subtitle, summary, text?, facts,
  *                 preview: [[key]], cover, coverPosition?, gallery: [[key]],
  *                 blueToColor?, cyanotype?, isExample? }]               in display order
  *
  * latitude and longitude are { degrees, minutes, hemisphere } (N/S and O/E):
  * JSON cannot write -0, so the sign of "0°30′S" has to be a letter.
+ *
+ * urls: the signed Cloudinary URL of each size, written by the Revelado app
+ * when it publishes. With them the build does not need CLOUDINARY_URL.
  */
 
 /** Sanity HTTP API version (a date, see https://www.sanity.io/docs/api-versioning). */
@@ -31,7 +34,7 @@ export const QUERY = `{
   "photos": *[_type == "photo"] {
     key, file, "dimensions": [width, height], title, description, region,
     latitude, longitude, altitude, camera, "watermark": coalesce(watermark, true),
-    "provisional": coalesce(provisional, false)
+    "provisional": coalesce(provisional, false), urls
   },
   "projects": *[_type == "project"] | order(order asc) {
     "slug": slug.current, "category": category->key, title, subtitle, summary, text,
@@ -94,6 +97,11 @@ export const validate = content => {
     need(
       p.dimensions?.every(n => n > 0),
       `Photo "${key}": missing width and height.`,
+    );
+    need(
+      !p.urls ||
+        ['page', 'tiny', 'small', 'thumb', 'large', 'full', 'view'].every(size => p.urls[size]?.startsWith('https://')),
+      `Photo "${key}": incomplete signed URLs (publish again from Revelado).`,
     );
   }
 

@@ -12,7 +12,7 @@ const VIRTUAL_ID = 'virtual:lina-photos';
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 
 export type PhotoSize = 'page' | 'tiny' | 'small' | 'thumb' | 'large' | 'full' | 'view';
-export type PhotoUrls = Record<PhotoId, Record<PhotoSize, string>>;
+export type PhotoUrls = Partial<Record<PhotoId, Record<PhotoSize, string>>>;
 
 /**
  * Signed Cloudinary URL of every photo in each allowed size, or `null` without
@@ -27,7 +27,7 @@ export type PhotoUrls = Record<PhotoId, Record<PhotoSize, string>>;
  * (`watermark`): a photo without it only exists as `page`, so every size of it
  * points to that one version.
  */
-export const signPhotoUrls = (cloudinaryUrl?: string): PhotoUrls | null => {
+const signWithKey = (cloudinaryUrl?: string): PhotoUrls | null => {
   if (!cloudinaryUrl) return null;
 
   const { hostname: cloud_name, username: api_key, password: api_secret } = new URL(cloudinaryUrl);
@@ -72,6 +72,30 @@ export const signPhotoUrls = (cloudinaryUrl?: string): PhotoUrls | null => {
 };
 
 /**
+ * The URLs the site serves: for each photo, the ones Revelado signed and saved
+ * in Sanity when it published (`urls`, read by `pnpm content`), and otherwise
+ * the ones signed here with CLOUDINARY_URL. Once every photo has its `urls`,
+ * the build no longer needs CLOUDINARY_URL. `null` when there are none at all:
+ * the site then uses the local files in public/photos.
+ */
+export const signPhotoUrls = (cloudinaryUrl?: string): PhotoUrls | null => {
+  const signed = signWithKey(cloudinaryUrl);
+  const urls: PhotoUrls = {};
+
+  for (const [id, info] of Object.entries(photos)) {
+    const url = info.urls ?? signed?.[id];
+
+    if (url) urls[id] = url;
+  }
+
+  return Object.keys(urls).length ? urls : null;
+};
+
+/** Whether every photo can be served from Cloudinary, so the originals in public/photos must not be published. */
+const servedFromCloudinary = (cloudinaryUrl?: string) =>
+  Boolean(cloudinaryUrl) || Object.values(photos).every(info => info.urls);
+
+/**
  * Exposes `virtual:lina-photos` with the signed URLs (see `signPhotoUrls`), or
  * `null` when CLOUDINARY_URL is not set: the site then uses the local files in
  * public/photos.
@@ -89,7 +113,7 @@ export const photosPlugin = (cloudinaryUrl?: string): Plugin => {
      * remove the copy Vite makes in the build output.
      */
     async closeBundle() {
-      if (cloudinaryUrl && config.command === 'build') {
+      if (servedFromCloudinary(cloudinaryUrl) && config.command === 'build') {
         await rm(resolve(config.root, config.build.outDir, 'photos'), { recursive: true, force: true });
       }
     },
