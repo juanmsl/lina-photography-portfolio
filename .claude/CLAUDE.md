@@ -75,6 +75,9 @@ Content (Sanity, see README → Content in Sanity)
 - The desktop app Revelado (repo `lina-revelado-app`) is the content editor. When it publishes it saves each photo's
   signed URLs in `urls` and calls the Vercel Deploy Hook; the build prefers those URLs over signing with
   `CLOUDINARY_URL`.
+- Photos are deleted from Revelado: it first removes the photo from every project (choosing a new cover if needed),
+  then its Sanity document, then its files in Cloudinary. A project must always have a cover: `pnpm content` fails
+  the build on a missing cover or a reference to a deleted photo.
 
 Photos (Cloudinary, see README)
 - Originals are `authenticated`; only named transformations are served. URLs are signed at build time.
