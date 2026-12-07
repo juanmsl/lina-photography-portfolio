@@ -73,13 +73,47 @@ locally the `/_vercel/*` scripts answer 404, which is expected.
 
 One-time setup in Vercel: **Project → Analytics → Enable** and **Project → Speed Insights → Enable**.
 
+## Content in Sanity
+
+The categories, projects and photo details (title, description, place, coordinates, camera data, watermark) live
+in [Sanity](https://www.sanity.io), not in the code. They are edited from the desktop app (in design), which writes
+to the same dataset. The site never calls Sanity while it runs:
+
+- **`pnpm content`** (`scripts/sanity/pull.mjs`) downloads everything that is *published*, checks it (every project
+  has a category and a cover, every photo it uses exists…) and writes `src/content/generated/content.json`
+  (ignored by git). `src/content/photos.ts` and `projects.ts` import that file and keep their helpers and types.
+  `pnpm dev` and `pnpm build` run it first, and so does the Vercel build, so **publishing in Sanity is not enough:
+  the site changes on the next deploy** (a push, or a Deploy Hook, which the desktop app will call).
+- If the content has errors, the build stops with the list instead of publishing a broken page.
+- **Without `SANITY_PROJECT_ID`** it uses `scripts/sanity/seed-content.json`, the content as it was before the move,
+  so the site still builds. Delete that fallback once Sanity is set up everywhere.
+- The query and the conversion between Sanity documents and the site's format are in `scripts/sanity/content.mjs`;
+  `toDocuments` there is also the reference for the document fields (there is no Studio schema).
+  Document IDs are stable: `category-<id>`, `photo-<key>` and `project-<slug>`. A photo's `key` (`riverHouses`) is
+  what projects and the code use; its `file` is the name in `public/photos` and Cloudinary.
+- **Watermark per photo:** `watermark` (on by default). A photo without it only exists as `lina_page` (Lina's
+  portrait), and no unwatermarked URL is ever signed for a watermarked photo.
+
+### Setup
+
+1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) (free plan) with a **public** dataset
+   `production` (public: the site reads it without a token; drafts stay private).
+2. In `.env.local`: `SANITY_PROJECT_ID=<id>` and, only for the import, `SANITY_WRITE_TOKEN=<token>` (**API → Tokens →
+   Add API token**, permission *Editor*). Never commit the token.
+3. Run `pnpm sanity:seed` once: it creates the 6 categories, 29 photos and 7 projects from
+   `scripts/sanity/seed-content.json` (`--dry-run` shows them first; `--replace` overwrites existing documents).
+4. Run `pnpm content`: it should say `Content from Sanity`.
+5. In Vercel: **Settings → Environment Variables → `SANITY_PROJECT_ID`** (and `SANITY_DATASET` if it is not
+   `production`). The write token does not go to Vercel.
+
 ## Photos on Cloudinary
 
 The photos are served from Cloudinary, never as originals:
 
 - **Originals** are uploaded as `authenticated` assets (`lina/photos/<name>`): they have no public URL.
 - **Only four versions can be delivered**, the named transformations defined in `scripts/cloudinary/config.mjs`:
-  - `lina_page` (up to 1600 px, no watermark): only Lina's own portrait in the hero (`size='page'`).
+  - `lina_page` (up to 1600 px, no watermark): the only version of the photos marked without watermark in Sanity
+    (today only Lina's portrait in the hero). Every size of such a photo points to it.
   - `lina_tiny`, `lina_small`, `lina_thumb`, `lina_large` and `lina_full` (480, 900, 1600 and 2400 px, and the
     uploaded resolution, all watermarked): every photo of her work on the pages (galleries, covers, services, quote
     tiles, "next project", "Solicitud enviada"). They work like a `srcset`: `Photo` takes the lightest size that is
@@ -136,11 +170,11 @@ The photos are served from Cloudinary, never as originals:
 1. Keep the originals outside the repository. Export a web copy of each photo: JPEG, at most 3000 px on the long
    side and under 10 MB (Cloudinary's limit on the free plan), with a descriptive kebab-case name
    (`river-sunset.jpg`), into `public/photos/`.
-2. Register it in `src/content/photos.ts` (id, file, its width and height in `dimensions`, so the enlarged view
-   shows it whole, title and a specific alt text in Spanish) and place it in a
-   project in `src/content/projects.ts` (cover and gallery rows: each row is a list of photo ids; the photos keep
-   their own proportions, never cropped, so a row only decides which photos go side by side).
-3. Run `pnpm cloudinary:setup` and redeploy.
+2. In Sanity, create a photo (key, file, its width and height, so the enlarged view shows it whole, title and a
+   specific description in Spanish, which is the alt text) and place it in a project (cover and gallery rows: each
+   row is a list of photos; they keep their own proportions, never cropped, so a row only decides which photos go
+   side by side). Publish.
+3. Run `pnpm content` and `pnpm cloudinary:setup` (it reads the watermark setting from the content), then redeploy.
 
 `public/photos/` is ignored by git (except `lina.jpg`): with Cloudinary the site never reads those files, and
 committing them would publish the unwatermarked copies with the repository. The deployed site therefore needs
@@ -165,18 +199,19 @@ Search Console setup and next steps: `docs/SEO.md`.
 
 ```
 src/
-  content/      Copy and data: projects, services, photos, contact, quote
+  content/      Copy and data: services, contact, quote; photos.ts and projects.ts read generated/content.json (from Sanity)
   components/   Design D pieces (Navigation, DualTitle, FactSheet, Photo, Gallery, PlateFrame, ServiceTilePicker…) and PageMeta (title and canonical URL per route)
   pages/        PortfolioPage, ProjectPage, PhotoViewerPage, ServicesPage, QuotePage, QuoteSentPage, NotFoundPage
   index.css     Polpo theme with the D/ tokens (colors, typefaces, sizes)
 .claude/skills/polpo   Polpo instructions for agents (npx polpo init-ai --claude)
 docs/                  DESIGN.md (design system), PRODUCT.md (product context) and SEO.md
+scripts/sanity/        pnpm content (download), pnpm sanity:seed (first import), query and checks
 ```
 
 Routes (kept in Spanish because visitors see them): `/`, `/categorias`, `/categorias/:slug`, `/proyectos/:slug`,
 `/proyectos/:slug/foto/:n`, `/servicios`, `/cotizar`, `/cotizar/enviada`.
 
-Each category with projects (`slug` in `categories`, `src/content/projects.ts`) gets a page at `/categorias/:slug`;
+Each category with projects (its `slug` in Sanity) gets a page at `/categorias/:slug`;
 the portfolio dividers link to it. The page is a vertical reel (`ProjectReel`): the selected project in the middle with
 its title over the edge of the photo, the previous and next peeking above and below, and the categories at the bottom
 left. The mouse wheel, ↑ ↓, a swipe, the dots and the arrow move it (it is circular); the selected project is kept in

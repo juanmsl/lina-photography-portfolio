@@ -32,3 +32,6 @@ dist-ssr
 # Web copies of the photos: they are served from Cloudinary (README → Photos on Cloudinary)
 public/photos/*
 !public/photos/lina.jpg
+
+# Content downloaded from Sanity by `pnpm content` (README → Content in Sanity)
+src/content/generated/

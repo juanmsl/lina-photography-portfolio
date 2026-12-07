@@ -15,13 +15,16 @@
  *   3. Uploads every new photo in public/photos/ as an *authenticated* asset
  *      (lina/photos/<name>): the original has no public URL; only signed URLs
  *      with one of the named transformations can be delivered.
- *   4. Generates every version of every photo now (eager), so visitors never
- *      wait for Cloudinary to create one on their first request.
+ *   4. Generates the versions of every photo now (eager), so visitors never
+ *      wait for Cloudinary to create one on their first request: the
+ *      watermarked ladder and the enlarged view, or only lina_page for the
+ *      photos marked without watermark in Sanity (read from the content that
+ *      `pnpm content` downloads; files that are not in it get the watermark).
  *
  * Use --force after changing a photo file, the watermark or a transformation:
  * it replaces the photos, purges their cached versions and generates them again.
  */
-import { readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
 
 import { v2 as cloudinary } from 'cloudinary';
@@ -85,11 +88,24 @@ for (const [name, transformation] of Object.entries(TRANSFORMATIONS)) {
 const dir = 'public/photos';
 const files = (await readdir(dir)).filter(f => /\.(jpe?g|png|webp|avif)$/i.test(f));
 
-/** Every named version, generated right away instead of on the first visit. */
-const eager = Object.keys(TRANSFORMATIONS).map(name => ({ transformation: name }));
+/** Photos without watermark (by file name), from the content downloaded from Sanity. */
+const withoutWatermark = await readFile(new URL('../src/content/generated/content.json', import.meta.url), 'utf8')
+  .then(text => Object.values(JSON.parse(text).photos))
+  .then(photos => new Set(photos.filter(p => p.watermark === false).map(p => p.file)))
+  .catch(() => {
+    console.error('Missing src/content/generated/content.json: run `pnpm content` first.');
+    process.exit(1);
+  });
+
+/** The named versions a photo needs, generated right away instead of on the first visit. */
+const eagerFor = file =>
+  Object.keys(TRANSFORMATIONS)
+    .filter(name => (withoutWatermark.has(file) ? name === 'lina_page' : name !== 'lina_page'))
+    .map(name => ({ transformation: name }));
 
 for (const file of files) {
   const publicId = photoPublicId(basename(file, extname(file)));
+  const eager = eagerFor(file);
 
   if (!force && (await exists(publicId, 'authenticated'))) {
     await cloudinary.uploader.explicit(publicId, { type: 'authenticated', eager });
