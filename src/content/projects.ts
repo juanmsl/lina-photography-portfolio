@@ -1,3 +1,5 @@
+import content from './generated/content.json';
+
 import type { PhotoId } from './photos.ts';
 
 /**
@@ -9,8 +11,14 @@ export type PhotoRow = Array<PhotoId>;
 
 export type Fact = { label: string; value: string };
 
+/**
+ * Categories, photos and projects live in Sanity (README → Content in Sanity);
+ * `pnpm content` downloads them into generated/content.json, which this module
+ * and photos.ts read. Everything below works on that data.
+ */
 export type Category = {
-  id: 'landscape' | 'architecture' | 'people' | 'fashion' | 'product' | 'personal';
+  /** Stable key ("landscape"), the `key` field of its Sanity document. */
+  id: string;
   /** URL of its page: /categorias/<slug>. */
   slug: string;
   /** Short name for the category chips. */
@@ -48,132 +56,11 @@ export type Project = {
   isExample?: boolean;
 };
 
-export const categories: Array<Category> = [
-  { id: 'landscape', slug: 'paisaje', label: 'Paisaje', title: 'Fotografía', voice: 'de paisaje' },
-  { id: 'architecture', slug: 'arquitectura', label: 'Arquitectura', title: 'Fotografía', voice: 'de arquitectura' },
-  { id: 'people', slug: 'personas', label: 'Personas', title: 'Fotografía', voice: 'de personas' },
-  { id: 'fashion', slug: 'moda', label: 'Moda', title: 'Fotografía', voice: 'de moda' },
-  { id: 'product', slug: 'producto', label: 'Producto', title: 'Fotografía', voice: 'de producto' },
-  { id: 'personal', slug: 'personal', label: 'Personal', title: 'Fotografía', voice: 'personal' },
-];
+/** Categories in display order (Sanity: the `order` field). */
+export const categories = content.categories as Array<Category>;
 
-export const projects: Array<Project> = [
-  {
-    slug: 'amazonas',
-    category: 'landscape',
-    title: 'Amazonas',
-    subtitle: 'La magia del pulmon del mundo',
-    summary:
-      'Un río ancho en medio de la selva, del cielo gris al dorado del atardecer: casas sobre el agua, canoas y la primera luna de la noche.',
-    facts: [
-      { label: 'Tipo', value: 'Paisaje y naturaleza' },
-      { label: 'Fotos', value: '5' },
-    ],
-    preview: [
-      ['riverSunset', 'riverHouses'],
-      ['riverCanoe', 'crescentMoon'],
-    ],
-    cover: 'riverSunset',
-    gallery: [['riverHouses', 'riverCanoe', 'goldenSky', 'crescentMoon']],
-  },
-  {
-    slug: 'interiores',
-    category: 'architecture',
-    title: 'Interiores',
-    subtitle: 'Arquitectura e interiores',
-    summary:
-      'Bares y restaurantes con su propia luz: madera, bombillos y el ambiente de cada lugar. También casas frente a un lago y un pasillo de guadua que se abre hacia la luz.',
-    facts: [
-      { label: 'Tipo', value: 'Arquitectura e interiores' },
-      { label: 'Fotos', value: '6' },
-    ],
-    preview: [
-      ['restaurantBar', 'barDining'],
-      ['barCounter', 'restaurantHall'],
-    ],
-    cover: 'restaurantBar',
-    gallery: [
-      ['barCounter', 'restaurantHall'],
-      ['barDining', 'lakeHouses', 'caneCorridor'],
-    ],
-  },
-  {
-    slug: 'compromiso',
-    category: 'people',
-    title: 'Compromiso',
-    subtitle: 'Sesión de pareja',
-    summary: 'Una sesión de pareja con luz baja y velas: las manos, los anillos y los abrazos cuentan la historia.',
-    facts: [
-      { label: 'Tipo', value: 'Retrato de pareja' },
-      { label: 'Fotos', value: '4' },
-    ],
-    preview: [['coupleHands', 'coupleGuitar', 'coupleEmbrace']],
-    cover: 'coupleHug',
-    gallery: [['coupleHands', 'coupleGuitar', 'coupleEmbrace']],
-  },
-  {
-    slug: 'retratos',
-    category: 'fashion',
-    title: 'Retratos',
-    subtitle: 'Retrato y moda',
-    summary: 'Retratos de estudio con luz controlada: el gesto, la piel y la textura, del color al blanco y negro.',
-    facts: [
-      { label: 'Tipo', value: 'Retrato y moda' },
-      { label: 'Fotos', value: '4' },
-    ],
-    preview: [['leafPortrait', 'monochromePortrait', 'handPortrait', 'whiteShirt']],
-    cover: 'leafPortrait',
-    coverPosition: '50% 35%',
-    gallery: [['monochromePortrait', 'handPortrait', 'whiteShirt']],
-  },
-  {
-    slug: 'gastronomia',
-    category: 'product',
-    title: 'Gastronomía',
-    subtitle: 'Bebidas y alimentos',
-    summary: 'Bebidas y alimentos: Resaltando frescura, temperatura y texturas.',
-    facts: [
-      { label: 'Tipo', value: 'Producto' },
-      { label: 'Fotos', value: '2' },
-    ],
-    preview: [['beer', 'iceCream']],
-    cover: 'iceCream',
-    coverPosition: '50% 10%',
-    gallery: [['beer', 'iceCream']],
-  },
-  {
-    slug: 'belleza',
-    category: 'product',
-    title: 'Belleza',
-    subtitle: 'Producto',
-    summary: 'Perfumes y joyería: destacando colores, reflejos y detalles finos',
-    facts: [
-      { label: 'Tipo', value: 'Producto' },
-      { label: 'Fotos', value: '2' },
-    ],
-    preview: [['perfume', 'necklace']],
-    cover: 'necklace',
-    coverPosition: '50% 60%',
-    gallery: [['perfume', 'necklace']],
-  },
-  {
-    slug: 'macro',
-    category: 'personal',
-    title: 'Macro',
-    subtitle: 'Serie personal',
-    summary: 'Mi serie personal: flores, hojas y gotas de lluvia vistas muy de cerca.',
-    facts: [
-      { label: 'Tipo', value: 'Naturaleza y macro' },
-      { label: 'Fotos', value: '5' },
-    ],
-    preview: [['rainFlower', 'leafDrops', 'yellowFlower']],
-    cover: 'rainFlower',
-    gallery: [
-      ['yellowFlower', 'dryLeaf'],
-      ['leafDrops', 'glassRoses'],
-    ],
-  },
-];
+/** Projects in catalog order (Sanity: the `order` field), which also sets "next" and "previous". */
+export const projects = content.projects as Array<Project>;
 
 export const findProject = (slug?: string) => projects.find(p => p.slug === slug);
 

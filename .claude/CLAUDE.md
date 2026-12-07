@@ -66,12 +66,19 @@ Contact
   contacto@linanieto.com. Honeypot field plus 3 s minimum fill time. WhatsApp button has a prefilled message.
 - Contact data lives in `src/content/contact.ts`. Instagram `@lix_marie`, TikTok `@crespaconpatas`.
 
+Content (Sanity, see README → Content in Sanity)
+- Categories, projects and photo details live in Sanity. `pnpm content` downloads them into
+  `src/content/generated/content.json` (gitignored), which `photos.ts` and `projects.ts` read; dev, build and Vercel
+  run it first. Edit content in Sanity (Studio in `studio/`, or the desktop app), never in the code.
+- `PhotoId` is a string (the photo's `key`); the pull step validates every reference instead of the type checker.
+- Watermark is decided per photo (`watermark`); without it the photo only exists as `lina_page`.
+
 Photos (Cloudinary, see README)
 - Originals are `authenticated`; only named transformations are served. URLs are signed at build time.
-- Sizes: `page` (no watermark; hero portrait of Lina only), `thumb` (watermark, default of `Photo`), `view`
-  (watermark, enlarged view). Lina's watermark is the white LN monogram at 40 %.
-- New photos: put them in `public/photos/` (flat, kebab-case), register them in `src/content/photos.ts`, place them in
-  a project in `src/content/projects.ts`, then run `pnpm cloudinary:setup`.
+- Sizes: `page` (no watermark; photos marked without watermark, today only Lina's portrait), the watermarked ladder
+  `tiny`/`small`/`thumb`/`large`/`full`, and `view` (enlarged view). Lina's watermark is the white LN monogram.
+- New photos: put them in `public/photos/` (flat, kebab-case), create them in Sanity and place them in a project,
+  then `pnpm content` and `pnpm cloudinary:setup`.
 
 ## Gotchas
 
@@ -80,6 +87,7 @@ Photos (Cloudinary, see README)
 - Promote photo and shade to a single always-composited layer; promoting only the image on hover leaves a 1px strip.
 - A fixed inline `gridRow` creates an implicit column when the grid stacks; use a CSS variable with an `md:` utility.
 - `vite build` needs `CLOUDINARY_URL`; without it photos render as placeholders.
+- Run `pnpm content` before a bare `vite`, `tsc` or `eslint` on a fresh clone: they need the generated content file.
 - SEO: `src/seo.ts` is the single source; `build/seo-plugin.ts` writes one HTML per indexable route, `404.html` and
   `sitemap.xml`. The service worker must keep excluding `.xml`, `.txt` and `/api/`.
 

@@ -8,8 +8,10 @@
     "pnpm": "^11.10.0"
   },
   "scripts": {
-    "dev": "vite --host",
-    "build": "tsc -b && vite build",
+    "content": "node --env-file-if-exists=.env.local scripts/sanity/pull.mjs",
+    "sanity:seed": "node --env-file-if-exists=.env.local scripts/sanity/seed.mjs",
+    "dev": "pnpm content && vite --host",
+    "build": "pnpm content && tsc -b && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "cloudinary:setup": "node --env-file=.env.local scripts/cloudinary-setup.mjs",

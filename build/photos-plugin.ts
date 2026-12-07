@@ -19,17 +19,21 @@ export type PhotoUrls = Record<PhotoId, Record<PhotoSize, string>>;
  * CLOUDINARY_URL. Signed here, at build time, with the API secret from the
  * environment: only the finished URLs reach the browser and the HTML, never the
  * secret and never an URL to the original. Each URL uses a named transformation
- * (page: no watermark, only Lina's portrait; tiny, small, thumb, large and
- * full: the watermarked ladder, from 480 px to the uploaded resolution; view:
- * the enlarged photo), so editing it does not give access to anything else.
+ * (tiny, small, thumb, large and full: the watermarked ladder, from 480 px to
+ * the uploaded resolution; view: the enlarged photo; page: no watermark), so
+ * editing it does not give access to anything else.
+ *
+ * Whether a photo carries the watermark is decided per photo in Sanity
+ * (`watermark`): a photo without it only exists as `page`, so every size of it
+ * points to that one version.
  */
 export const signPhotoUrls = (cloudinaryUrl?: string): PhotoUrls | null => {
   if (!cloudinaryUrl) return null;
 
   const { hostname: cloud_name, username: api_key, password: api_secret } = new URL(cloudinaryUrl);
-  const urls = {} as PhotoUrls;
+  const urls: PhotoUrls = {};
 
-  for (const [id, info] of Object.entries(photos) as Array<[PhotoId, (typeof photos)[PhotoId]]>) {
+  for (const [id, info] of Object.entries(photos)) {
     const publicId = photoPublicId(info.file.replace(/\.[^.]+$/, ''));
     const url = (name: string) =>
       cloudinary.url(publicId, {
@@ -42,11 +46,22 @@ export const signPhotoUrls = (cloudinaryUrl?: string): PhotoUrls | null => {
         transformation: [{ transformation: name }],
       });
 
+    if (!info.watermark) {
+      const page = url('lina_page');
+
+      urls[id] = { page, tiny: page, small: page, thumb: page, large: page, full: page, view: page };
+
+      continue;
+    }
+
+    const thumb = url('lina_thumb');
+
+    // No unwatermarked URL is ever signed for a watermarked photo: `page` falls back to `thumb`.
     urls[id] = {
-      page: url('lina_page'),
+      page: thumb,
       tiny: url('lina_tiny'),
       small: url('lina_small'),
-      thumb: url('lina_thumb'),
+      thumb,
       large: url('lina_large'),
       full: url('lina_full'),
       view: url('lina_view'),

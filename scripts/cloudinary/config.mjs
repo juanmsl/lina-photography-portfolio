@@ -16,7 +16,7 @@ const tiledWatermark = `l_${WATERMARK_ID.replace(/\//g, ':')}/c_scale,w_${waterm
 
 /** The only versions of a photo that can be delivered (Settings → Security → Strict transformations). */
 export const TRANSFORMATIONS = {
-  /** Lina's own portrait (hero): up to 1600 px, without watermark. */
+  /** Photos marked without watermark in Sanity (Lina's portrait): up to 1600 px, the only version they have. */
   lina_page: 'c_limit,w_1600,h_1600/q_auto:good/f_auto',
   /*
    * Every photo of Lina's work on the pages (galleries, covers, services,
