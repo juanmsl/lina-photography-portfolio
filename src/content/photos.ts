@@ -58,6 +58,11 @@ export type PhotoInfo = {
    */
   watermark: boolean;
   provisional: boolean;
+  /**
+   * Signed Cloudinary URL of every size, saved by Revelado when it publishes
+   * (build/photos-plugin.ts prefers them over signing with CLOUDINARY_URL).
+   */
+  urls?: Record<'page' | 'tiny' | 'small' | 'thumb' | 'large' | 'full' | 'view', string>;
 };
 
 /** Degrees and minutes with their hemisphere, as stored in Sanity: JSON cannot write -0. */

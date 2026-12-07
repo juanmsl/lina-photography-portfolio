@@ -2,11 +2,15 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { photoUrls } from 'virtual:lina-photos';
 
+import { SITE_URL } from '../content/contact';
+import { photos } from '../content/photos';
 import { absoluteUrl, metaFor, type PhotoUrl } from '../seo';
 
 /** Signed Cloudinary URLs for the photos in the head, when Cloudinary is configured. */
 const signedUrls = photoUrls;
-const photoUrl: PhotoUrl | undefined = signedUrls ? (id, size) => signedUrls[id][size] : undefined;
+const photoUrl: PhotoUrl | undefined = signedUrls
+  ? (id, size) => signedUrls[id]?.[size] ?? `${SITE_URL}/photos/${photos[id].file}`
+  : undefined;
 
 const setHeadTag = (selector: string, create: () => HTMLElement, attribute: string, value: string | null) => {
   let el = document.head.querySelector<HTMLElement>(selector);

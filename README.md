@@ -91,6 +91,10 @@ to the same dataset. The site never calls Sanity while it runs:
   `toDocuments` there is also the reference for the document fields (there is no Studio schema).
   Document IDs are stable: `category-<id>`, `photo-<key>` and `project-<slug>`. A photo's `key` (`riverHouses`) is
   what projects and the code use; its `file` is the name in `public/photos` and Cloudinary.
+- **Signed URLs from Revelado:** when the desktop app publishes, it signs every size of every photo in Cloudinary
+  and saves them in the photo's `urls` field. The build uses those and only signs with `CLOUDINARY_URL` the photos
+  that do not have them yet, so once everything is published from the app, `CLOUDINARY_URL` can leave Vercel.
+  "Publicar" in the app then calls a Vercel Deploy Hook (Settings → Git → Deploy Hooks, branch `main`).
 - **Watermark per photo:** `watermark` (on by default). A photo without it only exists as `lina_page` (Lina's
   portrait), and no unwatermarked URL is ever signed for a watermarked photo.
 
@@ -131,8 +135,8 @@ The photos are served from Cloudinary, never as originals:
   is measured between the edges of the rotated drawings. `pnpm cloudinary:setup` builds the tile from those
   settings (`scripts/cloudinary/watermark.svg`, generated: the rotated mark plus the gap as transparent margin) and
   uploads it; after changing them, run `pnpm cloudinary:setup --force`.
-- **Signed URLs**: `build/photos-plugin.ts` signs one URL per photo and size at build time with `CLOUDINARY_URL`
-  and exposes them as `virtual:lina-photos`. The secret never reaches the browser, and editing an URL (bigger
+- **Signed URLs**: `build/photos-plugin.ts` takes the URLs Revelado saved in Sanity (`urls`, see Content in Sanity)
+  or signs one per photo and size at build time with `CLOUDINARY_URL`, and exposes them as `virtual:lina-photos`. The secret never reaches the browser, and editing an URL (bigger
   size, no watermark) breaks the signature. When Cloudinary is on, the build also drops `public/photos` from the
   output so the originals are not published with the site, and the photos in link previews and structured data
   (`src/seo.ts`) use the signed URLs too: the watermarked version for Lina's work, the plain one for her portrait.

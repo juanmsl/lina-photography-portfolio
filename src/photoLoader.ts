@@ -20,7 +20,7 @@ export const LADDER: Array<[PhotoSize, number]> = [
 
 /** URL of a photo in a size: the signed Cloudinary URL, or the local file when Cloudinary is not configured. */
 export const photoSrc = (id: PhotoId, size: PhotoSize) =>
-  photoUrls?.[id][size] ?? `${import.meta.env.BASE_URL}photos/${photos[id].file}`;
+  photoUrls?.[id]?.[size] ?? `${import.meta.env.BASE_URL}photos/${photos[id].file}`;
 
 /**
  * The lightest watermarked size that is sharp in a box of this size (CSS px),

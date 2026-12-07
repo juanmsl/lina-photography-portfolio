@@ -72,6 +72,9 @@ Content (Sanity, see README → Content in Sanity)
   run it first. Edit content in Sanity (from the desktop app), never in the code. There is no Sanity Studio.
 - `PhotoId` is a string (the photo's `key`); the pull step validates every reference instead of the type checker.
 - Watermark is decided per photo (`watermark`); without it the photo only exists as `lina_page`.
+- The desktop app Revelado (repo `lina-revelado-app`) is the content editor. When it publishes it saves each photo's
+  signed URLs in `urls` and calls the Vercel Deploy Hook; the build prefers those URLs over signing with
+  `CLOUDINARY_URL`.
 
 Photos (Cloudinary, see README)
 - Originals are `authenticated`; only named transformations are served. URLs are signed at build time.

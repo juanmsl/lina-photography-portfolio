@@ -1,4 +1,5 @@
 import { SITE_URL } from '../src/content/contact.ts';
+import { photos } from '../src/content/photos.ts';
 import { absoluteUrl, indexableRoutes, metaFor, type PhotoUrl, type RouteMeta } from '../src/seo.ts';
 
 import { signPhotoUrls } from './photos-plugin.ts';
@@ -93,7 +94,10 @@ export const seoPlugin = (cloudinaryUrl?: string): Plugin => ({
 
     const template = String(index.source);
     const urls = signPhotoUrls(cloudinaryUrl);
-    const photoUrl: PhotoUrl | undefined = urls ? (id, size) => urls[id][size] : undefined;
+    // A photo without a Cloudinary URL (not published yet) falls back to its local file, like in the browser.
+    const photoUrl: PhotoUrl | undefined = urls
+      ? (id, size) => urls[id]?.[size] ?? `${SITE_URL}/photos/${photos[id].file}`
+      : undefined;
     const routes = indexableRoutes();
 
     for (const route of routes) {
