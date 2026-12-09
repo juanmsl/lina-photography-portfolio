@@ -9,12 +9,10 @@
   },
   "scripts": {
     "content": "node --env-file-if-exists=.env.local scripts/sanity/pull.mjs",
-    "sanity:seed": "node --env-file-if-exists=.env.local scripts/sanity/seed.mjs",
     "dev": "pnpm content && vite --host",
     "build": "pnpm content && tsc -b && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "cloudinary:setup": "node --env-file=.env.local scripts/cloudinary-setup.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -42,7 +40,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "cloudinary": "^2.11.0",
     "eslint": "^9.39.5",
     "typescript": "~6.0.3",
     "vite": "^8.3.6",

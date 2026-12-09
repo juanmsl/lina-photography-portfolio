@@ -2,7 +2,7 @@ import { SITE_URL } from '../src/content/contact.ts';
 import { photos } from '../src/content/photos.ts';
 import { absoluteUrl, indexableRoutes, metaFor, type PhotoUrl, type RouteMeta } from '../src/seo.ts';
 
-import { signPhotoUrls } from './photos-plugin.ts';
+import { photoUrls } from './photos-plugin.ts';
 
 import type { Plugin, Rollup } from 'vite';
 
@@ -79,11 +79,11 @@ ${routes.map(r => `  <url>\n    <loc>${absoluteUrl(r)}</loc>\n  </url>`).join('\
  * run JavaScript (and link previews) see the right data. It also writes
  * 404.html (noindex), which vercel.json uses as the app shell for the
  * non-indexable routes, and sitemap.xml. Runs before the PWA plugin so the service worker
- * precaches the final files. With Cloudinary, photo URLs in the head (link
- * previews, structured data) are signed Cloudinary URLs, since the originals are
- * not published.
+ * precaches the final files. Photo URLs in the head (link previews, structured
+ * data) are the signed Cloudinary URLs Revelado published, since the originals
+ * are not published.
  */
-export const seoPlugin = (cloudinaryUrl?: string): Plugin => ({
+export const seoPlugin = (): Plugin => ({
   name: 'lina-seo',
   apply: 'build',
   enforce: 'post',
@@ -93,8 +93,8 @@ export const seoPlugin = (cloudinaryUrl?: string): Plugin => ({
     if (!index) return;
 
     const template = String(index.source);
-    const urls = signPhotoUrls(cloudinaryUrl);
-    // A photo without a Cloudinary URL (not published yet) falls back to its local file, like in the browser.
+    const urls = photoUrls();
+    // A photo without published URLs (only in `pnpm dev`) falls back to its local file, like in the browser.
     const photoUrl: PhotoUrl | undefined = urls
       ? (id, size) => urls[id]?.[size] ?? `${SITE_URL}/photos/${photos[id].file}`
       : undefined;

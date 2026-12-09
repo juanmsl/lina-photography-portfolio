@@ -29,9 +29,8 @@ dist-ssr
 # Vercel (local link and build cache)
 .vercel
 
-# Web copies of the photos: they are served from Cloudinary (README → Photos on Cloudinary)
-public/photos/*
-!public/photos/lina.jpg
+# Local photo copies, only a fallback for `pnpm dev`: the site serves the URLs Revelado publishes (README → Photos on Cloudinary)
+public/photos/
 
 # Content downloaded from Sanity by `pnpm content` (README → Content in Sanity)
 src/content/generated/
