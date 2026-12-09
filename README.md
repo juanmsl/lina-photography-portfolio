@@ -159,7 +159,8 @@ long side, under 10 MB), names it, assigns it to a project and uploads it; "02 Â
 regenerates its versions; "05 Â· Eliminar foto" deletes it. Then "Publicar" in Revelado signs the URLs and calls the
 Vercel Deploy Hook. Nothing to run here.
 
-`public/photos/` is ignored by git (except `lina.jpg`) and is only a local fallback for `pnpm dev`.
+`public/photos/` is ignored by git and is only an optional local fallback for `pnpm dev`; it can be empty or missing.
+No photo lives in this repository (Lina's portrait, `lina.jpg`, was removed on 2026-12-09).
 
 ## Search engines and link previews
 

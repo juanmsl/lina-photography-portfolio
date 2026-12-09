@@ -96,7 +96,7 @@ Photos (Cloudinary, see README)
 - Promote photo and shade to a single always-composited layer; promoting only the image on hover leaves a 1px strip.
 - A fixed inline `gridRow` creates an implicit column when the grid stacks; use a CSS variable with an `md:` utility.
 - `vite build` needs the content from Sanity with published `urls`; with the seed content (no `SANITY_PROJECT_ID`)
-  only `pnpm dev` works, using the local files in `public/photos`.
+  only `pnpm dev` works, using the local files in `public/photos` if there are any (none are committed).
 - Run `pnpm content` before a bare `vite`, `tsc` or `eslint` on a fresh clone: they need the generated content file.
 - SEO: `src/seo.ts` is the single source; `build/seo-plugin.ts` writes one HTML per indexable route, `404.html` and
   `sitemap.xml`. The service worker must keep excluding `.xml`, `.txt` and `/api/`.

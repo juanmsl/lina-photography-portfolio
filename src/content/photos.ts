@@ -5,8 +5,8 @@
  * downloads it into generated/content.json before `pnpm dev` and `pnpm build`.
  * Photos are uploaded, versioned and signed from the desktop app Revelado,
  * which saves each photo's signed URLs in Sanity (`urls`). Only `pnpm dev`
- * without them falls back to `public/photos/<file>` (not committed to git,
- * except lina.jpg); if a file is missing, the `Photo` component shows a dark
+ * without them falls back to `public/photos/<file>` (optional, never committed
+ * to git); if a file is missing, the `Photo` component shows a dark
  * placeholder with the description.
  */
 import content from './generated/content.json';
