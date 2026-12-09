@@ -34,7 +34,8 @@ enforced by `engines`. Lint is ESLint with `polpo-eslint-config`.
   `git push -u origin <branch>` and `gh pr create --base main --head <branch> --fill`.
 - Before handing work over, run `pnpm lint`, `pnpm exec tsc -b` and `pnpm build`, and look at the result in a browser
   (screenshots) when the change is visual.
-- Never print or commit secrets. `CLOUDINARY_URL` and `RESEND_API_KEY` live in `.env.local` and Vercel only.
+- Never print or commit secrets. `RESEND_API_KEY` lives in `.env.local` and Vercel only. The site has no Cloudinary
+  secret any more (`CLOUDINARY_URL` was removed on 2026-12-09).
 
 ## Decisions (final unless Juan says otherwise)
 
@@ -71,20 +72,22 @@ Content (Sanity, see README → Content in Sanity)
   `src/content/generated/content.json` (gitignored), which `photos.ts` and `projects.ts` read; dev, build and Vercel
   run it first. Edit content in Sanity (from the desktop app), never in the code. There is no Sanity Studio.
 - `PhotoId` is a string (the photo's `key`); the pull step validates every reference instead of the type checker.
-- Watermark is decided per photo (`watermark`); without it the photo only exists as `lina_page`.
+- Watermark is decided per photo (`watermark`); without it the photo only exists as `page` (`lina_page`).
 - The desktop app Revelado (repo `lina-revelado-app`) is the content editor. When it publishes it saves each photo's
-  signed URLs in `urls` and calls the Vercel Deploy Hook; the build prefers those URLs over signing with
-  `CLOUDINARY_URL`.
+  signed URLs in `urls` and calls the Vercel Deploy Hook; the site only serves those URLs and never signs anything.
 - Photos are deleted from Revelado: it first removes the photo from every project (choosing a new cover if needed),
   then its Sanity document, then its files in Cloudinary. A project must always have a cover: `pnpm content` fails
   the build on a missing cover or a reference to a deleted photo.
 
 Photos (Cloudinary, see README)
-- Originals are `authenticated`; only named transformations are served. URLs are signed at build time.
+- Everything in Cloudinary (uploads, named transformations, the watermark, versions, signing) is done by Revelado;
+  this repo has no Cloudinary scripts or dependency (removed 2026-12-09). Originals are `authenticated`; only named
+  transformations (`lina_*` in Cloudinary) are served.
 - Sizes: `page` (no watermark; photos marked without watermark, today only Lina's portrait), the watermarked ladder
   `tiny`/`small`/`thumb`/`large`/`full`, and `view` (enlarged view). Lina's watermark is the white LN monogram.
-- New photos: put them in `public/photos/` (flat, kebab-case), create them in Sanity and place them in a project,
-  then `pnpm content` and `pnpm cloudinary:setup`.
+- New, changed or deleted photos: from Revelado, then "Publicar" there. Nothing to run in this repo.
+- A production build fails if any photo has no `urls` (build/photos-plugin.ts lists them); publish from Revelado.
+  The build always drops `public/photos` from the output.
 
 ## Gotchas
 
@@ -92,7 +95,8 @@ Photos (Cloudinary, see README)
   `scale` and `translate` properties, so keyframes that animate `translate` override `-translate-*` classes.
 - Promote photo and shade to a single always-composited layer; promoting only the image on hover leaves a 1px strip.
 - A fixed inline `gridRow` creates an implicit column when the grid stacks; use a CSS variable with an `md:` utility.
-- `vite build` needs `CLOUDINARY_URL`; without it photos render as placeholders.
+- `vite build` needs the content from Sanity with published `urls`; with the seed content (no `SANITY_PROJECT_ID`)
+  only `pnpm dev` works, using the local files in `public/photos`.
 - Run `pnpm content` before a bare `vite`, `tsc` or `eslint` on a fresh clone: they need the generated content file.
 - SEO: `src/seo.ts` is the single source; `build/seo-plugin.ts` writes one HTML per indexable route, `404.html` and
   `sitemap.xml`. The service worker must keep excluding `.xml`, `.txt` and `/api/`.

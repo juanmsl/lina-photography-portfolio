@@ -20,7 +20,7 @@
  * JSON cannot write -0, so the sign of "0°30′S" has to be a letter.
  *
  * urls: the signed Cloudinary URL of each size, written by the Revelado app
- * when it publishes. With them the build does not need CLOUDINARY_URL.
+ * when it publishes. The site only serves these: it never signs URLs itself.
  */
 
 /** Sanity HTTP API version (a date, see https://www.sanity.io/docs/api-versioning). */

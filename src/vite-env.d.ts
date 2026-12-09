@@ -4,8 +4,8 @@ declare module 'virtual:lina-photos' {
   import type { PhotoId } from './content/photos';
 
   /**
-   * Signed Cloudinary URL of every size of each photo that has them (build/photos-plugin.ts: from Sanity, or
-   * signed with CLOUDINARY_URL), or null when no photo has any.
+   * Signed Cloudinary URL of every size of each photo, as Revelado published them in Sanity
+   * (build/photos-plugin.ts), or null when no photo has any (`pnpm dev` with the seed content).
    */
   export const photoUrls: Partial<
     Record<PhotoId, Record<'page' | 'tiny' | 'small' | 'thumb' | 'large' | 'full' | 'view', string>>

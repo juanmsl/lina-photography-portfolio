@@ -86,62 +86,60 @@ to the same dataset. The site never calls Sanity while it runs:
   the site changes on the next deploy** (a push, or a Deploy Hook, which the desktop app will call).
 - If the content has errors, the build stops with the list instead of publishing a broken page.
 - **Without `SANITY_PROJECT_ID`** it uses `scripts/sanity/seed-content.json`, the content as it was before the move,
-  so the site still builds. Delete that fallback once Sanity is set up everywhere.
+  so `pnpm dev` still runs with the local photos. It has no published URLs, so a production build fails with it.
 - The query and the conversion between Sanity documents and the site's format are in `scripts/sanity/content.mjs`;
   `toDocuments` there is also the reference for the document fields (there is no Studio schema).
   Document IDs are stable: `category-<id>`, `photo-<key>` and `project-<slug>`. A photo's `key` (`riverHouses`) is
-  what projects and the code use; its `file` is the name in `public/photos` and Cloudinary.
+  what projects and the code use; its `file` is the name of its original in Cloudinary.
 - **Signed URLs from Revelado:** when the desktop app publishes, it signs every size of every photo in Cloudinary
-  and saves them in the photo's `urls` field. The build uses those and only signs with `CLOUDINARY_URL` the photos
-  that do not have them yet, so once everything is published from the app, `CLOUDINARY_URL` can leave Vercel.
-  "Publicar" in the app then calls a Vercel Deploy Hook (Settings → Git → Deploy Hooks, branch `main`).
-- **Watermark per photo:** `watermark` (on by default). A photo without it only exists as `lina_page` (Lina's
+  and saves them in the photo's `urls` field; the site only serves those (see Photos on Cloudinary). "Publicar" in
+  the app then calls a Vercel Deploy Hook (Settings → Git → Deploy Hooks, branch `main`).
+- **Watermark per photo:** `watermark` (on by default). A photo without it only exists as `page` (`lina_page`) (Lina's
   portrait), and no unwatermarked URL is ever signed for a watermarked photo.
 
 ### Setup
 
 1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) (free plan) with a **public** dataset
    `production` (public: the site reads it without a token; drafts stay private).
-2. In `.env.local`: `SANITY_PROJECT_ID=<id>` and, only for the import, `SANITY_WRITE_TOKEN=<token>` (**API → Tokens →
-   Add API token**, permission *Editor*). Never commit the token.
-3. Run `pnpm sanity:seed` once: it creates the 6 categories, 29 photos and 7 projects from
-   `scripts/sanity/seed-content.json` (`--dry-run` shows them first; `--replace` overwrites existing documents).
-4. Run `pnpm content`: it should say `Content from Sanity`.
-5. In Vercel: **Settings → Environment Variables → `SANITY_PROJECT_ID`** (and `SANITY_DATASET` if it is not
-   `production`). The write token does not go to Vercel.
+2. In `.env.local`: `SANITY_PROJECT_ID=<id>`. The site only reads, so it needs no token; Revelado keeps its own
+   write token in the macOS Keychain. (The first content was imported once from `scripts/sanity/seed-content.json`
+   with a script that no longer exists.)
+3. Run `pnpm content`: it should say `Content from Sanity`.
+4. In Vercel: **Settings → Environment Variables → `SANITY_PROJECT_ID`** (and `SANITY_DATASET` if it is not
+   `production`).
 
 ## Photos on Cloudinary
 
-The photos are served from Cloudinary, never as originals:
+The photos are served from Cloudinary, never as originals. **Everything in Cloudinary is managed from the desktop app
+Revelado** (repo `lina-revelado-app`): it uploads the photos, creates the named transformations and the watermark,
+generates the versions and signs the URLs. This repo has no Cloudinary scripts and no Cloudinary secret.
 
-- **Originals** are uploaded as `authenticated` assets (`lina/photos/<name>`): they have no public URL.
-- **Only four versions can be delivered**, the named transformations defined in `scripts/cloudinary/config.mjs`:
-  - `lina_page` (up to 1600 px, no watermark): the only version of the photos marked without watermark in Sanity
-    (today only Lina's portrait in the hero). Every size of such a photo points to it.
-  - `lina_tiny`, `lina_small`, `lina_thumb`, `lina_large` and `lina_full` (480, 900, 1600 and 2400 px, and the
-    uploaded resolution, all watermarked): every photo of her work on the pages (galleries, covers, services, quote
-    tiles, "next project", "Solicitud enviada"). They work like a `srcset`: `Photo` takes the lightest size that is
-    sharp for its box on that screen (box size, the crop of `object-cover` and the pixel density; `sizeFor` in
-    `src/photoLoader.ts`) and moves up if the box grows. Meanwhile it shows `lina_tiny` blurred, which arrives
-    first, and fades to the sharp one. A real `<picture>`/`srcset` is not used because the browser would request
-    the Cloudinary URLs directly, and they would show again in the inspector instead of the `blob:` URL.
-  - `lina_view` (up to 2560 px, watermarked): the enlarged photo on `/proyectos/:slug/foto/:n`.
+- **Originals** are `authenticated` assets (`lina/photos/<name>`): they have no public URL.
+- **Only named transformations can be delivered** (Strict transformations is on). The site uses seven sizes:
+  - `page` (`lina_page`, up to 1600 px, no watermark): the only version of the photos marked without watermark in
+    Sanity (today only Lina's portrait in the hero). Every size of such a photo points to it.
+  - `tiny`, `small`, `thumb`, `large` and `full` (480, 900, 1600 and 2400 px, and the uploaded resolution, all
+    watermarked): every photo of her work on the pages (galleries, covers, services, quote tiles, "next project",
+    "Solicitud enviada"). They work like a `srcset`: `Photo` takes the lightest size that is sharp for its box on
+    that screen (box size, the crop of `object-cover` and the pixel density; `sizeFor` in `src/photoLoader.ts`) and
+    moves up if the box grows. Meanwhile it shows `tiny` blurred, which arrives first, and fades to the sharp one. A
+    real `<picture>`/`srcset` is not used because the browser would request the Cloudinary URLs directly, and they
+    would show again in the inspector instead of the `blob:` URL.
+  - `view` (up to 2560 px, watermarked): the enlarged photo on `/proyectos/:slug/foto/:n`.
 
-  The watermark (`lina/watermark`): the LN monogram with the name, in white (`public/watermark.svg`), repeated as a
-  grid over the whole photo (`fl_tiled`). Its settings are in `scripts/cloudinary/watermark.mjs` (`WATERMARK`):
-  the mark is **40 px wide**, rotated **-30°**, with **200 px** of empty space between neighboring marks, at **5 %**
-  opacity. Those pixels are exact inside every delivered image, whatever its size (on screen they scale with the
-  photo). The 40 px is the drawing's own width (the SVG has a wide empty margin, which is left out), and the 200 px
-  is measured between the edges of the rotated drawings. `pnpm cloudinary:setup` builds the tile from those
-  settings (`scripts/cloudinary/watermark.svg`, generated: the rotated mark plus the gap as transparent margin) and
-  uploads it; after changing them, run `pnpm cloudinary:setup --force`.
-- **Signed URLs**: `build/photos-plugin.ts` takes the URLs Revelado saved in Sanity (`urls`, see Content in Sanity)
-  or signs one per photo and size at build time with `CLOUDINARY_URL`, and exposes them as `virtual:lina-photos`. The secret never reaches the browser, and editing an URL (bigger
-  size, no watermark) breaks the signature. When Cloudinary is on, the build also drops `public/photos` from the
-  output so the originals are not published with the site, and the photos in link previews and structured data
-  (`src/seo.ts`) use the signed URLs too: the watermarked version for Lina's work, the plain one for her portrait.
-- **Without `CLOUDINARY_URL`** (for example a local `pnpm dev` with no `.env.local`) the site uses the local files in
-  `public/photos/`. A photo missing in both places shows the dark placeholder.
+  The transformations in Cloudinary keep the `lina_` prefix (`lina_page`, `lina_thumb`…), which keeps them apart
+  from Áureo's in the same account. The watermark (`lina/watermark`) is the LN monogram with the name, in white,
+  repeated as a grid over the whole photo; its settings (width, gap, angle, opacity) are edited in Revelado →
+  Configuración → Marca de agua.
+- **Signed URLs**: when Revelado publishes, it signs every size of every photo and saves them in the photo's `urls`
+  field in Sanity. `build/photos-plugin.ts` takes those (read by `pnpm content`) and exposes them as
+  `virtual:lina-photos`; the site never signs anything, and editing an URL (bigger size, no watermark) breaks the
+  signature. **A production build fails if any photo has no `urls`** and lists them: publish from Revelado and
+  build again (Vercel keeps the previous deployment meanwhile). The build also drops `public/photos` from the
+  output, so nothing in that folder is ever published, and the photos in link previews and structured data
+  (`src/seo.ts`) use the signed URLs too.
+- **`pnpm dev` without published URLs** (for example with the seed content, without `SANITY_PROJECT_ID`) uses the
+  local files in `public/photos/`. A photo missing there shows the dark placeholder.
 - `Photo` downloads each photo with `fetch` once it gets close to the screen and shows it through a `blob:` URL, so
   the `<img>` in the inspector does not point to Cloudinary (if the download fails it falls back to the direct
   URL). It also disables right click, dragging and the iOS long-press menu.
@@ -149,40 +147,19 @@ The photos are served from Cloudinary, never as originals:
   never fetched twice. Until the right size arrives, a photo shows the sharpest size of it already downloaded, or
   the tiny one blurred. The enlarged view first shows the gallery version if it is already loaded and swaps to the
   big one when it arrives; it also preloads the previous and next photos, and a gallery photo starts loading its
-  big version on hover. `pnpm cloudinary:setup` generates every version at upload time (eager), so no visitor
-  waits for Cloudinary to create one. All of this only discourages: the
-  request is still visible in the network tab and anything shown on screen can be captured, which is why only
-  reduced versions are public and every photo of her work is watermarked.
+  big version on hover. Revelado generates every version at upload time (eager), so no visitor waits for Cloudinary
+  to create one. All of this only discourages: the request is still visible in the network tab and anything shown
+  on screen can be captured, which is why only reduced versions are public and every photo of her work is
+  watermarked.
 
-### Setup
+### Adding or changing photos
 
-1. Create a Cloudinary account (or use the same one as Áureo: everything here lives under `lina/` and `lina_*`). In
-   **Settings → API Keys**, copy the **API environment variable**
-   (`CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>`).
-2. Put that line in `.env.local` at the root of this project (ignored by git; never commit it).
-3. In Vercel: **Settings → Environment Variables → CLOUDINARY_URL** with the same value (Production and Preview).
-4. Run `pnpm cloudinary:setup`. It creates the named transformations, uploads the watermark and the photos in
-   `public/photos/` that are not in Cloudinary yet, and generates every version of every photo. Run it again
-   whenever photos are added. After changing a photo file, the watermark or a transformation, run
-   `pnpm cloudinary:setup --force`: it re-uploads everything and purges the cached versions.
-5. In Cloudinary: **Settings → Security → Strict transformations: enabled**. From then on only the named
-   transformations can be delivered.
-6. Redeploy on Vercel so the build signs the new URLs.
+Everything happens in Revelado: "03 · Sin organizar" imports a web copy of each photo (JPEG, at most 3000 px on the
+long side, under 10 MB), names it, assigns it to a project and uploads it; "02 · Detalle de la foto" edits it and
+regenerates its versions; "05 · Eliminar foto" deletes it. Then "Publicar" in Revelado signs the URLs and calls the
+Vercel Deploy Hook. Nothing to run here.
 
-### Adding photos
-
-1. Keep the originals outside the repository. Export a web copy of each photo: JPEG, at most 3000 px on the long
-   side and under 10 MB (Cloudinary's limit on the free plan), with a descriptive kebab-case name
-   (`river-sunset.jpg`), into `public/photos/`.
-2. In Sanity, create a photo (key, file, its width and height, so the enlarged view shows it whole, title and a
-   specific description in Spanish, which is the alt text) and place it in a project (cover and gallery rows: each
-   row is a list of photos; they keep their own proportions, never cropped, so a row only decides which photos go
-   side by side). Publish.
-3. Run `pnpm content` and `pnpm cloudinary:setup` (it reads the watermark setting from the content), then redeploy.
-
-`public/photos/` is ignored by git (except `lina.jpg`): with Cloudinary the site never reads those files, and
-committing them would publish the unwatermarked copies with the repository. The deployed site therefore needs
-`CLOUDINARY_URL` in Vercel; without it the photos show as placeholders.
+`public/photos/` is ignored by git (except `lina.jpg`) and is only a local fallback for `pnpm dev`.
 
 ## Search engines and link previews
 
@@ -209,7 +186,7 @@ src/
   index.css     Polpo theme with the D/ tokens (colors, typefaces, sizes)
 .claude/skills/polpo   Polpo instructions for agents (npx polpo init-ai --claude)
 docs/                  DESIGN.md (design system), PRODUCT.md (product context) and SEO.md
-scripts/sanity/        pnpm content (download), pnpm sanity:seed (first import), query and checks
+scripts/sanity/        pnpm content (download), the query and checks, and the seed content (dev fallback)
 ```
 
 Routes (kept in Spanish because visitors see them): `/`, `/categorias`, `/categorias/:slug`, `/proyectos/:slug`,

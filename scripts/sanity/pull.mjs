@@ -8,7 +8,9 @@
  * Reads SANITY_PROJECT_ID and SANITY_DATASET (default "production") from
  * .env.local or the environment. The dataset is public, so reading needs no
  * token. Without SANITY_PROJECT_ID it falls back to scripts/sanity/seed-content.json
- * (the content before the move to Sanity), so the site still builds.
+ * (the content before the move to Sanity, without published URLs), so `pnpm dev`
+ * still runs with the local files; a production build then fails until the
+ * content comes from Sanity.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 

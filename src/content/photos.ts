@@ -3,10 +3,11 @@
  *
  * The catalog lives in Sanity (README → Content in Sanity): `pnpm content`
  * downloads it into generated/content.json before `pnpm dev` and `pnpm build`.
- * Each photo's file lives in `public/photos/<file>` (not committed to git: only
- * the reduced copies, ready to upload) and is uploaded with
- * `pnpm cloudinary:setup` (README → Photos on Cloudinary). If a file is
- * missing, the `Photo` component shows a dark placeholder with the description.
+ * Photos are uploaded, versioned and signed from the desktop app Revelado,
+ * which saves each photo's signed URLs in Sanity (`urls`). Only `pnpm dev`
+ * without them falls back to `public/photos/<file>` (not committed to git,
+ * except lina.jpg); if a file is missing, the `Photo` component shows a dark
+ * placeholder with the description.
  */
 import content from './generated/content.json';
 
@@ -59,8 +60,8 @@ export type PhotoInfo = {
   watermark: boolean;
   provisional: boolean;
   /**
-   * Signed Cloudinary URL of every size, saved by Revelado when it publishes
-   * (build/photos-plugin.ts prefers them over signing with CLOUDINARY_URL).
+   * Signed Cloudinary URL of every size, saved by Revelado when it publishes.
+   * A production build requires them for every photo (build/photos-plugin.ts).
    */
   urls?: Record<'page' | 'tiny' | 'small' | 'thumb' | 'large' | 'full' | 'view', string>;
 };
