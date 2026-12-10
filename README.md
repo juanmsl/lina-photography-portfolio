@@ -93,7 +93,8 @@ to the same dataset. The site never calls Sanity while it runs:
   what projects and the code use; its `file` is the name of its original in Cloudinary.
 - **Signed URLs from Revelado:** when the desktop app publishes, it signs every size of every photo in Cloudinary
   and saves them in the photo's `urls` field; the site only serves those (see Photos on Cloudinary). "Publicar" in
-  the app then calls a Vercel Deploy Hook (Settings → Git → Deploy Hooks, branch `main`).
+  the app first lists every change since the last publication (each one can be discarded), then calls a Vercel
+  Deploy Hook (Settings → Git → Deploy Hooks, branch `main`).
 - **Watermark per photo:** `watermark` (on by default). A photo without it only exists as `page` (`lina_page`) (Lina's
   portrait), and no unwatermarked URL is ever signed for a watermarked photo.
 
@@ -156,8 +157,8 @@ generates the versions and signs the URLs. This repo has no Cloudinary scripts a
 
 Everything happens in Revelado: "03 · Sin organizar" imports a web copy of each photo (JPEG, at most 3000 px on the
 long side, under 10 MB), names it, assigns it to a project and uploads it; "02 · Detalle de la foto" edits it and
-regenerates its versions; "05 · Eliminar foto" deletes it. Then "Publicar" in Revelado signs the URLs and calls the
-Vercel Deploy Hook. Nothing to run here.
+regenerates its versions; "05 · Eliminar foto" deletes it. Then "Publicar" in Revelado shows the changes since the last
+publication (any of them can be discarded), signs the URLs and calls the Vercel Deploy Hook. Nothing to run here.
 
 `public/photos/` is ignored by git and is only an optional local fallback for `pnpm dev`; it can be empty or missing.
 No photo lives in this repository (Lina's portrait, `lina.jpg`, was removed on 2026-12-09).
