@@ -16,6 +16,7 @@ import { sendQuote } from '../sendQuote';
 /** The request plus the hidden field that catches bots. */
 type QuoteForm = QuoteRequest & { website: string };
 
+/** The tiles named in the service chosen on /servicios (its category and its title). */
 const preselect = (service?: string) =>
   service ? quoteOptions.filter(o => service.toLowerCase().includes(o.value.toLowerCase())).map(o => o.value) : [];
 

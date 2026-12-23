@@ -9,7 +9,8 @@
  * the first import) and `QUERY` turns Sanity documents back into it.
  *
  * Site format:
- *   categories: [{ id, slug, label, title, voice, intro? }]           in display order
+ *   categories: [{ id, slug, label, title, voice, intro?,
+ *                 service?: { title, description, photo: key } }]        in display order
  *   photos:     { [key]: { file, dimensions: [w, h], title, description, region?,
  *                 latitude?, longitude?, altitude?, camera?, watermark, provisional, urls? } }
  *   projects:   [{ slug, category, title, subtitle, summary, text?, facts,
@@ -31,7 +32,8 @@ export const API_VERSION = '2025-02-19';
 /** Every published document, already in the site format (nulls are dropped by `clean`). */
 export const QUERY = `{
   "categories": *[_type == "category"] | order(order asc) {
-    "id": key, "slug": slug.current, label, title, voice, intro
+    "id": key, "slug": slug.current, label, title, voice, intro,
+    "service": select(service.enabled == true => service { title, description, "photo": photo->key })
   },
   "photos": *[_type == "photo"] {
     key, file, "dimensions": [width, height], title, description, region,
@@ -94,6 +96,18 @@ export const validate = content => {
 
   for (const c of content.categories) need(c.id && c.slug && c.label, `Incomplete category: ${JSON.stringify(c)}`);
 
+  need(
+    content.categories.some(c => c.service),
+    'No services: offer at least one category as a service in Revelado.',
+  );
+
+  for (const { label, service } of content.categories) {
+    if (!service) continue;
+
+    need(service.title && service.description, `Service of "${label}": missing title or description.`);
+    need(keys.has(service.photo), `Service of "${label}": missing photo.`);
+  }
+
   for (const [key, p] of Object.entries(content.photos)) {
     need(p.file && p.title && p.description, `Photo "${key}": missing file, title or description.`);
     need(
@@ -149,6 +163,7 @@ export const toDocuments = content =>
       title: c.title,
       voice: c.voice,
       intro: c.intro,
+      service: c.service && { enabled: true, ...c.service, photo: ref('photo', c.service.photo) },
       order,
     })),
     ...Object.entries(content.photos).map(([key, { dimensions, ...p }]) => ({
