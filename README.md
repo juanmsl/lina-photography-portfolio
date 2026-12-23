@@ -76,15 +76,16 @@ One-time setup in Vercel: **Project → Analytics → Enable** and **Project →
 ## Content in Sanity
 
 The categories, projects and photo details (title, description, place, coordinates, camera data, watermark) live
-in [Sanity](https://www.sanity.io), not in the code. They are edited from the desktop app (in design), which writes
-to the same dataset. The site never calls Sanity while it runs:
+in [Sanity](https://www.sanity.io), not in the code. They are edited from the desktop app Revelado
+([lina-revelado-app](https://github.com/juanmsl/lina-revelado-app)), which writes to the same dataset. The services of
+/servicios and /cotizar come from there too: each category has a list, and the ones that are on show. The site never calls Sanity while it runs:
 
 - **`pnpm content`** (`scripts/sanity/pull.mjs`) downloads everything that is *published*, checks it (every project
   has a category and a cover, every photo it uses exists, at least one service is on
   and no two have the same title…) and writes `src/content/generated/content.json` (ignored by git).
   `src/content/photos.ts` and `projects.ts` import that file and keep their helpers and types.
   `pnpm dev` and `pnpm build` run it first, and so does the Vercel build, so **publishing in Sanity is not enough:
-  the site changes on the next deploy** (a push, or a Deploy Hook, which the desktop app will call).
+  the site changes on the next deploy** (a push, or a Deploy Hook, which Revelado calls).
 - If the content has errors, the build stops with the list instead of publishing a broken page.
 - **Without `SANITY_PROJECT_ID`** it uses `scripts/sanity/seed-content.json`, the content as it was before the move,
   so `pnpm dev` still runs with the local photos. It has no published URLs, so a production build fails with it.
