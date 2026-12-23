@@ -71,6 +71,8 @@ Content (Sanity, see README → Content in Sanity)
 - Categories, projects and photo details live in Sanity. `pnpm content` downloads them into
   `src/content/generated/content.json` (gitignored), which `photos.ts` and `projects.ts` read; dev, build and Vercel
   run it first. Edit content in Sanity (from the desktop app), never in the code. There is no Sanity Studio.
+- The "Fotos" fact on the project page is counted from the project's unique photos, cover included (`projectPhotos`).
+  The content query skips the one the first import stored in Sanity.
 - `PhotoId` is a string (the photo's `key`); the pull step validates every reference instead of the type checker.
 - Watermark is decided per photo (`watermark`); without it the photo only exists as `page` (`lina_page`).
 - The desktop app Revelado (repo `lina-revelado-app`) is the content editor. When it publishes it saves each photo's

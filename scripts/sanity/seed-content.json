@@ -675,10 +675,6 @@
         {
           "label": "Tipo",
           "value": "Paisaje y naturaleza"
-        },
-        {
-          "label": "Fotos",
-          "value": "5"
         }
       ],
       "preview": [
@@ -711,10 +707,6 @@
         {
           "label": "Tipo",
           "value": "Arquitectura e interiores"
-        },
-        {
-          "label": "Fotos",
-          "value": "6"
         }
       ],
       "preview": [
@@ -750,10 +742,6 @@
         {
           "label": "Tipo",
           "value": "Retrato de pareja"
-        },
-        {
-          "label": "Fotos",
-          "value": "4"
         }
       ],
       "preview": [
@@ -782,10 +770,6 @@
         {
           "label": "Tipo",
           "value": "Retrato y moda"
-        },
-        {
-          "label": "Fotos",
-          "value": "4"
         }
       ],
       "preview": [
@@ -816,10 +800,6 @@
         {
           "label": "Tipo",
           "value": "Producto"
-        },
-        {
-          "label": "Fotos",
-          "value": "2"
         }
       ],
       "preview": [
@@ -847,10 +827,6 @@
         {
           "label": "Tipo",
           "value": "Producto"
-        },
-        {
-          "label": "Fotos",
-          "value": "2"
         }
       ],
       "preview": [
@@ -878,10 +854,6 @@
         {
           "label": "Tipo",
           "value": "Naturaleza y macro"
-        },
-        {
-          "label": "Fotos",
-          "value": "5"
         }
       ],
       "preview": [

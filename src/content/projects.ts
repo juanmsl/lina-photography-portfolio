@@ -39,6 +39,7 @@ export type Project = {
   summary: string;
   /** Extra paragraphs on the project page. */
   text?: Array<string>;
+  /** Written in Sanity. "Fotos" is not one of them: the project page counts the photos. */
   facts: Array<Fact>;
   /** Rows shown in the portfolio (home page). */
   preview: Array<PhotoRow>;
