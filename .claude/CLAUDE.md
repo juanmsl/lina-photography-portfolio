@@ -74,8 +74,8 @@ Content (Sanity, see README → Content in Sanity)
 - The "Fotos" fact on the project page is counted from the project's unique photos, cover included (`projectPhotos`).
   The content query skips the one the first import stored in Sanity.
 - /servicios lists the services turned on in Revelado: each category has a list (`services`: title, description and
-  photo; before 2026-12-22 only one, in `service`, which is still read). In category order; `pnpm content` fails
-  without any or with a repeated title. The tiles on /cotizar are the same services.
+  photo; before 2026-12-22 only one, in `service`, which is still read). In alphabetical order, whatever
+  their category (Juan, 2026-12-23); `pnpm content` fails without any or with a repeated title. The tiles on /cotizar are the same services.
 - `PhotoId` is a string (the photo's `key`); the pull step validates every reference instead of the type checker.
 - Watermark is decided per photo (`watermark`); without it the photo only exists as `page` (`lina_page`).
 - The desktop app Revelado (repo `lina-revelado-app`) is the content editor. When it publishes it saves each photo's

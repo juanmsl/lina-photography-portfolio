@@ -4,10 +4,10 @@ import type { PhotoId } from './photos';
 
 export type Service = { name: string; description: string; photo: PhotoId };
 
-/** The services turned on in Revelado: in category order and, inside each one, in the order of its list. */
-export const services: Array<Service> = categories.flatMap(c =>
-  c.services.map(s => ({ name: s.title, description: s.description, photo: s.photo })),
-);
+/** The services shown on the site ("Mostrar en el portafolio" in Revelado), of every category, in alphabetical order. */
+export const services: Array<Service> = categories
+  .flatMap(c => c.services.map(s => ({ name: s.title, description: s.description, photo: s.photo })))
+  .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base', numeric: true }));
 
 export const steps = [
   { title: 'Conversación', text: 'Me cuentas qué necesitas, dónde y cuándo.' },
