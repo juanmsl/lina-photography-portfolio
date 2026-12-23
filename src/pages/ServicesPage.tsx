@@ -22,11 +22,11 @@ export const ServicesPage = () => (
     <section aria-label='Lista de servicios' className='px-5 pb-24 md:px-10 md:pb-40'>
       <ul className='m-0 grid list-none gap-0 p-0 md:gap-10'>
         {services.map(s => (
-          <li key={s.category}>
+          <li key={s.name}>
             <Link
               viewTransition
               to='/cotizar'
-              state={{ service: `${s.category} ${s.name}` }}
+              state={{ service: s.name }}
               className='group grid gap-4 border-t border-graphite py-7 md:grid-cols-[minmax(0,32.5rem)_minmax(0,24.25rem)_17.5rem_auto] md:items-center md:gap-12 md:py-8'
             >
               <Typography variant='header3' as='h2' noPadding className='m-0'>
