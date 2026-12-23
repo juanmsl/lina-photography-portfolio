@@ -4,9 +4,9 @@ import type { PhotoId } from './photos';
 
 export type Service = { name: string; description: string; photo: PhotoId };
 
-/** The categories offered as a service in Revelado ("Ofrecer como servicio"), in category order. */
+/** The services turned on in Revelado: in category order and, inside each one, in the order of its list. */
 export const services: Array<Service> = categories.flatMap(c =>
-  c.service ? [{ name: c.service.title, description: c.service.description, photo: c.service.photo }] : [],
+  c.services.map(s => ({ name: s.title, description: s.description, photo: s.photo })),
 );
 
 export const steps = [

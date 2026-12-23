@@ -80,8 +80,9 @@ in [Sanity](https://www.sanity.io), not in the code. They are edited from the de
 to the same dataset. The site never calls Sanity while it runs:
 
 - **`pnpm content`** (`scripts/sanity/pull.mjs`) downloads everything that is *published*, checks it (every project
-  has a category and a cover, every photo it uses exists, at least one category is offered
-  as a service…) and writes `src/content/generated/content.json` (ignored by git). `src/content/photos.ts` and `projects.ts` import that file and keep their helpers and types.
+  has a category and a cover, every photo it uses exists, at least one service is on
+  and no two have the same title…) and writes `src/content/generated/content.json` (ignored by git).
+  `src/content/photos.ts` and `projects.ts` import that file and keep their helpers and types.
   `pnpm dev` and `pnpm build` run it first, and so does the Vercel build, so **publishing in Sanity is not enough:
   the site changes on the next deploy** (a push, or a Deploy Hook, which the desktop app will call).
 - If the content has errors, the build stops with the list instead of publishing a broken page.

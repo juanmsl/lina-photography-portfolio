@@ -10,7 +10,7 @@
  *
  * Site format:
  *   categories: [{ id, slug, label, title, voice, intro?,
- *                 service?: { title, description, photo: key } }]        in display order
+ *                 services: [{ title, description, photo: key }] }]     in display order
  *   photos:     { [key]: { file, dimensions: [w, h], title, description, region?,
  *                 latitude?, longitude?, altitude?, camera?, watermark, provisional, urls? } }
  *   projects:   [{ slug, category, title, subtitle, summary, text?, facts,
@@ -21,6 +21,9 @@
  * JSON cannot write -0, so the sign of "0°30′S" has to be a letter.
  *
  * facts: without "Fotos", which the project page counts itself (the first import stored it in Sanity).
+ *
+ * services: only the ones on. Sanity keeps a list per category (`services`); a category not saved since there was only
+ * one still has it in `service`.
  *
  * urls: the signed Cloudinary URL of each size, written by the Revelado app
  * when it publishes. The site only serves these: it never signs URLs itself.
@@ -33,7 +36,11 @@ export const API_VERSION = '2025-02-19';
 export const QUERY = `{
   "categories": *[_type == "category"] | order(order asc) {
     "id": key, "slug": slug.current, label, title, voice, intro,
-    "service": select(service.enabled == true => service { title, description, "photo": photo->key })
+    "services": select(
+      defined(services) => services[enabled == true] { title, description, "photo": photo->key },
+      service.enabled == true => [service { title, description, "photo": photo->key }],
+      []
+    )
   },
   "photos": *[_type == "photo"] {
     key, file, "dimensions": [width, height], title, description, region,
@@ -97,15 +104,22 @@ export const validate = content => {
   for (const c of content.categories) need(c.id && c.slug && c.label, `Incomplete category: ${JSON.stringify(c)}`);
 
   need(
-    content.categories.some(c => c.service),
-    'No services: offer at least one category as a service in Revelado.',
+    content.categories.some(c => c.services.length),
+    'No services: turn on at least one service of a category in Revelado.',
   );
 
-  for (const { label, service } of content.categories) {
-    if (!service) continue;
+  // /cotizar tells the services apart by their title.
+  const titles = new Set();
 
-    need(service.title && service.description, `Service of "${label}": missing title or description.`);
-    need(keys.has(service.photo), `Service of "${label}": missing photo.`);
+  for (const { label, services } of content.categories) {
+    for (const service of services) {
+      const where = `Service "${service.title ?? ''}" of "${label}"`;
+
+      need(service.title && service.description, `${where}: missing title or description.`);
+      need(keys.has(service.photo), `${where}: missing photo.`);
+      need(!titles.has(service.title), `${where}: another service has the same title.`);
+      titles.add(service.title);
+    }
   }
 
   for (const [key, p] of Object.entries(content.photos)) {
@@ -163,7 +177,13 @@ export const toDocuments = content =>
       title: c.title,
       voice: c.voice,
       intro: c.intro,
-      service: c.service && { enabled: true, ...c.service, photo: ref('photo', c.service.photo) },
+      services: c.services.map((s, i) => ({
+        _key: `service${i}`,
+        _type: 'service',
+        enabled: true,
+        ...s,
+        photo: ref('photo', s.photo),
+      })),
       order,
     })),
     ...Object.entries(content.photos).map(([key, { dimensions, ...p }]) => ({
