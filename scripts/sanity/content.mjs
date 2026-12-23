@@ -19,6 +19,8 @@
  * latitude and longitude are { degrees, minutes, hemisphere } (N/S and O/E):
  * JSON cannot write -0, so the sign of "0°30′S" has to be a letter.
  *
+ * facts: without "Fotos", which the project page counts itself (the first import stored it in Sanity).
+ *
  * urls: the signed Cloudinary URL of each size, written by the Revelado app
  * when it publishes. The site only serves these: it never signs URLs itself.
  */
@@ -38,7 +40,7 @@ export const QUERY = `{
   },
   "projects": *[_type == "project"] | order(order asc) {
     "slug": slug.current, "category": category->key, title, subtitle, summary, text,
-    "facts": facts[] { label, value },
+    "facts": facts[label != "Fotos"] { label, value },
     "previewRows": preview[] { "photos": photos[]->key },
     "cover": cover->key, coverPosition,
     "galleryRows": gallery[] { "photos": photos[]->key },

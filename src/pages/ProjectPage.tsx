@@ -110,7 +110,7 @@ export const ProjectPage = () => {
               </Typography>
             )}
           </div>
-          <FactSheet data={p.facts} columns={1} />
+          <FactSheet data={[...p.facts, { label: 'Fotos', value: String(order.length) }]} columns={1} />
         </div>
       </section>
 
