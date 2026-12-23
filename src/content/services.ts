@@ -2,13 +2,11 @@ import { categories } from './projects';
 
 import type { PhotoId } from './photos';
 
-export type Service = { name: string; description: string; photo: PhotoId; category: string };
+export type Service = { name: string; description: string; photo: PhotoId };
 
 /** The categories offered as a service in Revelado ("Ofrecer como servicio"), in category order. */
 export const services: Array<Service> = categories.flatMap(c =>
-  c.service
-    ? [{ name: c.service.title, description: c.service.description, photo: c.service.photo, category: c.label }]
-    : [],
+  c.service ? [{ name: c.service.title, description: c.service.description, photo: c.service.photo }] : [],
 );
 
 export const steps = [
@@ -38,12 +36,5 @@ export const faqs = [
   },
 ];
 
-/** Options for the photo tile picker on the quote page. */
-export const quoteOptions: Array<{ value: string; photo: PhotoId }> = [
-  { value: 'Paisaje', photo: 'goldenSky' },
-  { value: 'Naturaleza', photo: 'rainFlower' },
-  { value: 'Arquitectura', photo: 'restaurantBar' },
-  { value: 'Retrato', photo: 'handPortrait' },
-  { value: 'Moda', photo: 'leafPortrait' },
-  { value: 'Producto', photo: 'necklace' },
-];
+/** The tiles on /cotizar: the same services. */
+export const quoteOptions = services.map(s => ({ value: s.name, photo: s.photo }));

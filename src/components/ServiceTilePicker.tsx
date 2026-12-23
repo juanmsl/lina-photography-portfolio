@@ -74,7 +74,9 @@ export const ServiceTilePicker = <T extends FieldValues>({
                   active ? '[--veil-start:0.15]' : '[--veil-start:0.25]',
                 )}
               />
-              <span className='absolute bottom-3 left-3.5 font-medium text-on-photo'>{o.value}</span>
+              <span className='absolute right-3.5 bottom-3 left-3.5 leading-tight font-medium text-on-photo'>
+                {o.value}
+              </span>
               {active && (
                 <span
                   aria-hidden
