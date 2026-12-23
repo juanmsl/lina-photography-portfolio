@@ -13,7 +13,7 @@ const DEFAULT_FROM = 'Lina Nieto <contacto@linanieto.com>';
 /** A person needs more than this to fill the form; bots submit at once. */
 const MIN_FILL_MS = 3000;
 
-const LIMITS = { name: 120, email: 200, whatsapp: 40, date: 10, place: 200, project: 4000, service: 60, services: 10 };
+const LIMITS = { name: 120, email: 200, whatsapp: 40, date: 10, place: 200, project: 4000, service: 60, services: 30 };
 
 const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status });
 

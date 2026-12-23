@@ -6,11 +6,13 @@
       "label": "Paisaje",
       "title": "Fotografía",
       "voice": "de paisaje",
-      "service": {
-        "title": "Paisaje y naturaleza",
-        "description": "Campañas de turismo, hoteles y proyectos que necesitan mostrar un lugar.",
-        "photo": "riverSunset"
-      }
+      "services": [
+        {
+          "title": "Paisaje y naturaleza",
+          "description": "Campañas de turismo, hoteles y proyectos que necesitan mostrar un lugar.",
+          "photo": "riverSunset"
+        }
+      ]
     },
     {
       "id": "architecture",
@@ -18,11 +20,13 @@
       "label": "Arquitectura",
       "title": "Fotografía",
       "voice": "de arquitectura",
-      "service": {
-        "title": "Arquitectura e interiores",
-        "description": "Espacios, fachadas y detalles para estudios, inmobiliarias y marcas.",
-        "photo": "restaurantBar"
-      }
+      "services": [
+        {
+          "title": "Arquitectura e interiores",
+          "description": "Espacios, fachadas y detalles para estudios, inmobiliarias y marcas.",
+          "photo": "restaurantBar"
+        }
+      ]
     },
     {
       "id": "people",
@@ -30,11 +34,13 @@
       "label": "Personas",
       "title": "Fotografía",
       "voice": "de personas",
-      "service": {
-        "title": "Retrato y eventos",
-        "description": "Sesiones personales y de equipo, en locación y con luz natural.",
-        "photo": "coupleHug"
-      }
+      "services": [
+        {
+          "title": "Retrato y eventos",
+          "description": "Sesiones personales y de equipo, en locación y con luz natural.",
+          "photo": "coupleHug"
+        }
+      ]
     },
     {
       "id": "fashion",
@@ -42,11 +48,13 @@
       "label": "Moda",
       "title": "Fotografía",
       "voice": "de moda",
-      "service": {
-        "title": "Moda y campañas",
-        "description": "Lookbooks, campañas y editoriales para marcas de ropa y accesorios.",
-        "photo": "leafPortrait"
-      }
+      "services": [
+        {
+          "title": "Moda y campañas",
+          "description": "Lookbooks, campañas y editoriales para marcas de ropa y accesorios.",
+          "photo": "leafPortrait"
+        }
+      ]
     },
     {
       "id": "product",
@@ -54,18 +62,21 @@
       "label": "Producto",
       "title": "Fotografía",
       "voice": "de producto",
-      "service": {
-        "title": "Producto",
-        "description": "Fotos de producto para tienda en línea, catálogo y redes.",
-        "photo": "necklace"
-      }
+      "services": [
+        {
+          "title": "Producto",
+          "description": "Fotos de producto para tienda en línea, catálogo y redes.",
+          "photo": "necklace"
+        }
+      ]
     },
     {
       "id": "personal",
       "slug": "personal",
       "label": "Personal",
       "title": "Fotografía",
-      "voice": "personal"
+      "voice": "personal",
+      "services": []
     }
   ],
   "photos": {
