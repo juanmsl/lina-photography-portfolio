@@ -5,35 +5,60 @@
       "slug": "paisaje",
       "label": "Paisaje",
       "title": "Fotografía",
-      "voice": "de paisaje"
+      "voice": "de paisaje",
+      "service": {
+        "title": "Paisaje y naturaleza",
+        "description": "Campañas de turismo, hoteles y proyectos que necesitan mostrar un lugar.",
+        "photo": "riverSunset"
+      }
     },
     {
       "id": "architecture",
       "slug": "arquitectura",
       "label": "Arquitectura",
       "title": "Fotografía",
-      "voice": "de arquitectura"
+      "voice": "de arquitectura",
+      "service": {
+        "title": "Arquitectura e interiores",
+        "description": "Espacios, fachadas y detalles para estudios, inmobiliarias y marcas.",
+        "photo": "restaurantBar"
+      }
     },
     {
       "id": "people",
       "slug": "personas",
       "label": "Personas",
       "title": "Fotografía",
-      "voice": "de personas"
+      "voice": "de personas",
+      "service": {
+        "title": "Retrato y eventos",
+        "description": "Sesiones personales y de equipo, en locación y con luz natural.",
+        "photo": "coupleHug"
+      }
     },
     {
       "id": "fashion",
       "slug": "moda",
       "label": "Moda",
       "title": "Fotografía",
-      "voice": "de moda"
+      "voice": "de moda",
+      "service": {
+        "title": "Moda y campañas",
+        "description": "Lookbooks, campañas y editoriales para marcas de ropa y accesorios.",
+        "photo": "leafPortrait"
+      }
     },
     {
       "id": "product",
       "slug": "producto",
       "label": "Producto",
       "title": "Fotografía",
-      "voice": "de producto"
+      "voice": "de producto",
+      "service": {
+        "title": "Producto",
+        "description": "Fotos de producto para tienda en línea, catálogo y redes.",
+        "photo": "necklace"
+      }
     },
     {
       "id": "personal",

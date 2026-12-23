@@ -1,34 +1,15 @@
+import { categories } from './projects';
+
 import type { PhotoId } from './photos';
 
-export type Service = { name: string; description: string; photo: PhotoId };
+export type Service = { name: string; description: string; photo: PhotoId; category: string };
 
-export const services: Array<Service> = [
-  {
-    name: 'Paisaje y naturaleza',
-    description: 'Campañas de turismo, hoteles y proyectos que necesitan mostrar un lugar.',
-    photo: 'riverSunset',
-  },
-  {
-    name: 'Arquitectura e interiores',
-    description: 'Espacios, fachadas y detalles para estudios, inmobiliarias y marcas.',
-    photo: 'restaurantBar',
-  },
-  {
-    name: 'Retrato y eventos',
-    description: 'Sesiones personales y de equipo, en locación y con luz natural.',
-    photo: 'coupleHug',
-  },
-  {
-    name: 'Moda y campañas',
-    description: 'Lookbooks, campañas y editoriales para marcas de ropa y accesorios.',
-    photo: 'leafPortrait',
-  },
-  {
-    name: 'Producto',
-    description: 'Fotos de producto para tienda en línea, catálogo y redes.',
-    photo: 'necklace',
-  },
-];
+/** The categories offered as a service in Revelado ("Ofrecer como servicio"), in category order. */
+export const services: Array<Service> = categories.flatMap(c =>
+  c.service
+    ? [{ name: c.service.title, description: c.service.description, photo: c.service.photo, category: c.label }]
+    : [],
+);
 
 export const steps = [
   { title: 'Conversación', text: 'Me cuentas qué necesitas, dónde y cuándo.' },

@@ -29,6 +29,8 @@ export type Category = {
   voice: string;
   /** Optional introduction on the category page, written by Lina. */
   intro?: string;
+  /** Only when it is offered as a service: how it shows on /servicios. */
+  service?: { title: string; description: string; photo: PhotoId };
 };
 
 export type Project = {
