@@ -1,0 +1,41 @@
+# Runs on every pull request: ESLint and the TypeScript check (the same as `pnpm lint` and `pnpm exec tsc -b`). The
+# production build is Vercel's: it makes a preview of every pull request.
+name: Checks
+
+on:
+  pull_request:
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ESLint and TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm's version comes from package.json (packageManager).
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Without SANITY_PROJECT_ID it writes the seed content: enough for the types, and the checks do not depend on
+      # what is in Sanity at that moment.
+      - name: Content
+        run: pnpm content
+
+      - name: ESLint
+        run: pnpm lint
+
+      - name: TypeScript
+        run: pnpm exec tsc -b
