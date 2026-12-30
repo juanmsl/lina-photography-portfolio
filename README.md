@@ -37,6 +37,8 @@ The site is deployed on Vercel from the GitHub repository. `vercel.json` holds t
 Every push to `main` deploys to production, and every PR gets its own preview URL (Vercel marks previews
 `noindex`).
 
+GitHub Actions also runs ESLint and TypeScript on every PR (`.github/workflows/checks.yml`). It uses the seed content, not Sanity's.
+
 ### One-time setup
 
 1. In Vercel: **Add New → Project → Import** `juanmsl/lina-photography-portfolio`. Vercel reads `vercel.json`, so
