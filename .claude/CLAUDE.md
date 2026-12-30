@@ -30,8 +30,8 @@ enforced by `engines`. Lint is ESLint with `polpo-eslint-config`.
   `git status` before every commit, and never overwrite uncommitted changes.
 - Commit as Juan: `git -c user.name="Juan" -c user.email="juanmsl.pk@gmail.com" commit`. Short imperative subject in
   English, body when the why is not obvious.
-- Juan pushes and opens the PR himself (the remote is SSH). End each piece of work by giving him the commands:
-  `git push -u origin <branch>` and `gh pr create --base main --head <branch> --fill`.
+- When a piece of work is done and checked, Claude pushes its branch and opens the PR against `main` (Juan's
+  standing instruction since 2026-12-07); Juan reviews and merges.
 - Before handing work over, run `pnpm lint`, `pnpm exec tsc -b` and `pnpm build`, and look at the result in a browser
   (screenshots) when the change is visual.
 - Never print or commit secrets. `RESEND_API_KEY` lives in `.env.local` and Vercel only. The site has no Cloudinary
