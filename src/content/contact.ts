@@ -1,3 +1,5 @@
+import { trackEvent } from '../analytics.ts';
+
 /**
  * Contact details. All three values come from the mockup and are PENDING:
  * replace them with Lina's real ones before publishing.
@@ -24,5 +26,7 @@ export const whatsappLink = (message: string) =>
 export const whatsappMessage = (service = '[servicio]', date = '[fecha]') =>
   `Hola Lina, vi tu portafolio y quiero cotizar una sesión de ${service} para ${date}. ¿Hablamos?`;
 
-export const openWhatsApp = (message = whatsappMessage()) =>
+export const openWhatsApp = (message = whatsappMessage()) => {
+  trackEvent('whatsapp_click');
   window.open(whatsappLink(message), '_blank', 'noopener,noreferrer');
+};

@@ -80,6 +80,11 @@ route. It only loads on linanieto.com, so local and Vercel preview visits are no
 cookies. Navigation inside the site is counted by GA4's enhanced measurement ("Page changes based on browser history
 events", on by default in the web stream): keep it on, the code sends no page views of its own.
 
+Two events (`src/analytics.ts`), without personal data: `generate_lead` when a quote request is sent and
+`whatsapp_click` when a WhatsApp button is pressed. To use them in Google Ads, mark them as key events in GA4.
+The Google tag also has an `ads_conversion_Solicitud_de_presupuest_1` event, set up in Google (not in this repo), that
+fires on /cotizar/enviada: use that one or `generate_lead` as the quote conversion, never both, or each counts twice.
+
 ## Content in Sanity
 
 The categories, projects and photo details (title, description, place, coordinates, camera data, watermark) live
