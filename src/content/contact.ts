@@ -11,7 +11,7 @@ export const contact = {
   whatsappDisplay: '+57 319 595 5082',
   /** Digits only, with country code, for wa.me. */
   whatsappNumber: '573195955082',
-  email: 'linamanigo@gmail.com',
+  email: 'contacto@linanieto.com',
   instagram: '@soylinanieto',
   instagramUrl: 'https://www.instagram.com/soylinanieto/',
   /** Hidden for now: not shown on the site nor listed in the structured data. */
