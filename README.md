@@ -75,6 +75,11 @@ locally the `/_vercel/*` scripts answer 404, which is expected.
 
 One-time setup in Vercel: **Project → Analytics → Enable** and **Project → Speed Insights → Enable**.
 
+Google Analytics 4 (`G-SM836X1959`) is the inline script in the head of `index.html`, which the build copies to every
+route. It only loads on linanieto.com, so local and Vercel preview visits are not counted. Unlike Vercel's, it uses
+cookies. Navigation inside the site is counted by GA4's enhanced measurement ("Page changes based on browser history
+events", on by default in the web stream): keep it on, the code sends no page views of its own.
+
 ## Content in Sanity
 
 The categories, projects and photo details (title, description, place, coordinates, camera data, watermark) live
