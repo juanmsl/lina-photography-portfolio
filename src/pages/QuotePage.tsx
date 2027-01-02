@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useLocation, useNavigate } from 'react-router';
 
+import { trackEvent } from '../analytics';
 import { Footer, SocialFacts } from '../components/ContactSection';
 import { DualTitle } from '../components/DualTitle';
 import { FactItem } from '../components/FactSheet';
@@ -55,6 +56,10 @@ export const QuotePage = () => {
 
     try {
       await sendQuote(data, { website, elapsed: Date.now() - shownAt.current });
+
+      // The server answers ok to bots too, without emailing Lina: they are not leads.
+      if (!website) trackEvent('generate_lead');
+
       navigate('/cotizar/enviada', { state: data, viewTransition: true });
     } catch {
       setFailed(true);

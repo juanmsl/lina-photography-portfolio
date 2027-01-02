@@ -19,6 +19,21 @@
       } catch (e) {}
     </script>
 
+    <!-- Google Analytics (gtag.js), only on the public domain: local and preview visits are not counted. See README → Analytics. -->
+    <script>
+      if (/(^|\.)linanieto\.com$/.test(location.hostname)) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-SM836X1959');
+
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SM836X1959';
+        document.head.appendChild(tag);
+      }
+    </script>
+
     <!-- Installed app on iOS (the manifest covers Android and desktop) -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

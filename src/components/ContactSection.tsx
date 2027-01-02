@@ -22,15 +22,12 @@ export const SocialLink = ({ href, handle, network }: { href: string; handle: st
   </a>
 );
 
-/** Instagram and TikTok, as fact items with working links. */
+/** Instagram, as a fact item with a working link. TikTok is hidden for now. */
 export const SocialFacts = () => (
-  <>
-    <FactItem
-      label='Instagram'
-      value={<SocialLink href={contact.instagramUrl} handle={contact.instagram} network='Instagram' />}
-    />
-    <FactItem label='TikTok' value={<SocialLink href={contact.tiktokUrl} handle={contact.tiktok} network='TikTok' />} />
-  </>
+  <FactItem
+    label='Instagram'
+    value={<SocialLink href={contact.instagramUrl} handle={contact.instagram} network='Instagram' />}
+  />
 );
 
 /** Contact actions: Quote (primary) and WhatsApp (outlined). */
@@ -68,7 +65,7 @@ export const ContactSection = ({ withChannels = true, withText = true }: Contact
       <ContactActions />
     </div>
     {withChannels && (
-      <dl className='mx-auto mt-10 grid max-w-[51rem] gap-4 sm:grid-cols-2 sm:gap-x-12 sm:gap-y-6 lg:max-w-[64rem] lg:grid-cols-4'>
+      <dl className='mx-auto mt-10 grid max-w-[51rem] gap-4 sm:grid-cols-3 sm:gap-x-12'>
         <FactItem label='WhatsApp' value={contact.whatsappDisplay} />
         <FactItem label='Correo' value={contact.email} />
         <SocialFacts />

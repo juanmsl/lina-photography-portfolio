@@ -65,7 +65,8 @@ Photo viewer (`PhotoViewerPage`)
 Contact
 - Quote form posts to `api/contact.ts` (Vercel Function, Resend). Requests go to linamanigo@gmail.com, sent from
   contacto@linanieto.com. Honeypot field plus 3 s minimum fill time. WhatsApp button has a prefilled message.
-- Contact data lives in `src/content/contact.ts`. Instagram `@lix_marie`, TikTok `@crespaconpatas`.
+- Contact data lives in `src/content/contact.ts`. The site shows contacto@linanieto.com.
+  Instagram `@soylinanieto`. TikTok is hidden for now (Juan, 2027-01-01).
 
 Content (Sanity, see README → Content in Sanity)
 - Categories, projects and photo details live in Sanity. `pnpm content` downloads them into

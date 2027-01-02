@@ -1,3 +1,5 @@
+import { trackEvent } from '../analytics.ts';
+
 /**
  * Contact details. All three values come from the mockup and are PENDING:
  * replace them with Lina's real ones before publishing.
@@ -9,9 +11,10 @@ export const contact = {
   whatsappDisplay: '+57 319 595 5082',
   /** Digits only, with country code, for wa.me. */
   whatsappNumber: '573195955082',
-  email: 'linamanigo@gmail.com',
-  instagram: '@lix_marie',
-  instagramUrl: 'https://www.instagram.com/lix_marie/',
+  email: 'contacto@linanieto.com',
+  instagram: '@soylinanieto',
+  instagramUrl: 'https://www.instagram.com/soylinanieto/',
+  /** Hidden for now: not shown on the site nor listed in the structured data. */
   tiktok: '@crespaconpatas',
   tiktokUrl: 'https://www.tiktok.com/@crespaconpatas',
   base: 'Bogotá, Colombia',
@@ -24,5 +27,7 @@ export const whatsappLink = (message: string) =>
 export const whatsappMessage = (service = '[servicio]', date = '[fecha]') =>
   `Hola Lina, vi tu portafolio y quiero cotizar una sesión de ${service} para ${date}. ¿Hablamos?`;
 
-export const openWhatsApp = (message = whatsappMessage()) =>
+export const openWhatsApp = (message = whatsappMessage()) => {
+  trackEvent('whatsapp_click');
   window.open(whatsappLink(message), '_blank', 'noopener,noreferrer');
+};

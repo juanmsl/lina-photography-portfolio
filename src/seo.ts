@@ -63,7 +63,7 @@ const person = (photoUrl: PhotoUrl) => ({
     '@type': 'Place',
     address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
   },
-  sameAs: [contact.instagramUrl, contact.tiktokUrl],
+  sameAs: [contact.instagramUrl],
   knowsAbout: [
     'Fotografía de paisaje',
     'Fotografía de naturaleza',
